@@ -9,6 +9,11 @@ explicit `sha256` on the tag always overrides this.
 """
 
 HUGO_VERSIONS = {
+    "0.171.1": {
+        "linux_arm64": "332a02cf1fb8c15717befab8d80b03d47041820c208f614c6c40e3c424067f6f",
+        "windows_amd64": "5e53229dd0ef03b555647e2694d3e35b8c5abf494d5438f6fe031820201f58ae",
+        "linux_amd64": "fafdf1a78bb49fcf477407e11cb5a4e746cb819aeb870e80253b9e3a6be3537f",
+    },
     "0.171.0": {
         "linux_amd64": "1529ee0f88812ade2f8b3dbea82f5947e39af2e95e1d68b2c184deb066180150",
         "linux_arm64": "73721007354eb6f56ea8945d48b7b9020c29f2a61436d24913dfd93cdd896741",

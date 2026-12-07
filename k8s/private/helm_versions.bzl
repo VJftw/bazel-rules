@@ -10,6 +10,19 @@ a given platform - an explicit `sha256` on the tag always overrides this.
 """
 
 HELM_VERSIONS = {
+    "3.22.2": {
+        "darwin_amd64": "207f2af3587941c4556e78ed8ef00ec6cefd0c4bb9e467aed7e468c2038b7896",
+        "darwin_arm64": "b27f240a5dd58a5a13173b90427fcd6a231f99dc8f3a5ae0246bac3766d0f189",
+        "linux_386": "002dd6526e704e8b68ee072aca9346cda8409c1fe3983a562f0531ae47341edb",
+        "linux_amd64": "ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd",
+        "linux_arm": "268c5dcf8dfe561a43d706bcdb8b93bd0ee8702682f2c8e6b371f222dd67dfdd",
+        "linux_arm64": "1206981b10ab2ec836a94c9b9041712baf465d58bf89841d57366d4e04c80e7d",
+        "linux_ppc64le": "05ca6746929e80b7589ae91cdbf4973535b0e59f4f873c12ea963cdd78a801dd",
+        "linux_riscv64": "3c941a1becda174203557ecd9d347e0c089192d8f87b876430923176fb5d2379",
+        "linux_s390x": "4e4ad2436aa02594613d2e51b840d66869d2cd4ec22cd4d9f044f53df2cb0c1c",
+        "windows_amd64": "2e61fef33f1cf2ba7ec08e6d17b7863d5b1ce1a008bef8a5077237fedce1e33d",
+        "windows_arm64": "e27ce6fbff78c6fc010e7fa670cf1a07f699fbb2ce2fb70377b153dc023e42da",
+    },
     "3.22.1": {
         "darwin_amd64": "cf850a81b908f8eef0331e6b18776da2767bcac639ca84472311dad20008495c",
         "darwin_arm64": "e73da8a0b0d5193774fdff17ce6319c7436bb22ee229b45fd64f3c40368c753a",

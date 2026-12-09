@@ -19,11 +19,10 @@ In your root `MODULE.bazel`:
 ```starlark
 bazel_dep(name = "rules_d2", version = "0.1.0")
 
+# Optional - rules_d2 requests a default version (the newest it
+# mirrors) and registers the toolchains itself. See Usage below.
 d2 = use_extension("@rules_d2//:extensions.bzl", "d2")
 d2.version(version = "0.11.0")  # see Checksum mirror below for why no sha256
-use_repo(d2, "d2")
-
-register_toolchains("@d2//:all")
 ```
 
 In a `BUILD.bazel` next to your `.d2` files:
@@ -105,14 +104,12 @@ registry or, later, from BCR directly):
 ```starlark
 bazel_dep(name = "rules_d2", version = "0.1.0")
 
+# Optional - see below.
 d2 = use_extension("@rules_d2//:extensions.bzl", "d2")
 d2.version(
     version = "0.11.0",  # see https://github.com/d2lang/d2/releases
     sha256 = {...},  # optional for any version in the checksum mirror
 )
-use_repo(d2, "d2")
-
-register_toolchains("@d2//:all")
 ```
 
 Before this module has a BCR release, or to develop against an unreleased
@@ -139,6 +136,13 @@ local_path_override(
     path = "../bazel-rules/d2",
 )
 ```
+
+Only one D2 version is active in a build. `rules_d2` itself requests a default
+- the newest version in its checksum mirror, moved to each new release as it's
+mirrored - and registers the toolchains, so no `d2.version` is needed at all.
+The root module may declare `d2.version` at most once, and its request always
+wins. Any other module's request is ignored, so a dependency can't
+unilaterally change what version the rest of your build renders diagrams with.
 
 In `BUILD.bazel` files next to your `.d2` files:
 

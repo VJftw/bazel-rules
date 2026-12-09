@@ -312,13 +312,14 @@ export def refresh [
     }
 }
 
-# Pins for the version a module's examples and README request with
-# `tag` - e.g. `extension-pins opa opa.version` for every
-# `opa.version(version = "...")` in opa/examples/MODULE.bazel and
-# opa/README.md.
+# Pins for the version a module requests with `tag` - e.g.
+# `extension-pins opa opa.version` for every `opa.version(version = "...")`
+# in opa/MODULE.bazel (the module's own default, which applies unless the
+# root module requests one), opa/examples/MODULE.bazel and opa/README.md.
 export def extension-pins [module: string, tag: string]: nothing -> list<record> {
     let pattern = ('(' + ($tag | str replace --all '.' '\.') + '\(\s*version = ")([^"]+)(")')
     [
+        {file: [$module MODULE.bazel], pattern: $pattern}
         {file: [$module examples MODULE.bazel], pattern: $pattern}
         {file: [$module README.md], pattern: $pattern}
     ]

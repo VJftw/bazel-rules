@@ -58,20 +58,26 @@ _plantuml_repo = repository_rule(
 )
 
 def _plantuml_ext_impl(module_ctx):
+    # The root module's own request applies - it may declare at most one.
+    # If it declares none, this module's own request (in its MODULE.bazel,
+    # kept at the newest mirrored version) applies instead. Any other
+    # module's request is ignored, the same way a library dependency can't
+    # unilaterally decide what version every consumer's build renders diagrams with.
     tag = None
+    default_tag = None
     for mod in module_ctx.modules:
-        # Only the root module's own request applies, the same way a library
-        # dependency can't unilaterally decide what version every consumer's
-        # build renders diagrams with.
-        if not mod.is_root:
-            continue
         for t in mod.tags.version:
-            if tag != None:
-                fail("plantuml.version was declared more than once - only one is allowed.")
-            tag = t
+            if mod.is_root:
+                if tag != None:
+                    fail("plantuml.version was declared more than once by the root module - only one is allowed.")
+                tag = t
+            elif mod.name == "rules_plantuml":
+                default_tag = t
 
     if tag == None:
-        fail("No plantuml.version(...) tag declared by the root module - a PlantUML version must be requested, e.g. plantuml.version(version = \"8059\").")
+        tag = default_tag
+    if tag == None:
+        fail("No plantuml.version(...) tag declared - a PlantUML version must be requested, e.g. plantuml.version(version = \"8059\").")
 
     # An explicit sha256 always wins. Otherwise, fall back to the generated
     # mirror in private/versions.bzl (see the bazel-rules repo's .github/scripts/mirrors/plantuml.nu)
@@ -92,12 +98,11 @@ _version_tag = tag_class(
 
     Fetched from Maven Central by default
     (`repo1.maven.org/maven2/net/sourceforge/plantuml/plantuml/<version>/plantuml-<version>.jar`)
-    - `url_template` overrides this, e.g. to pin a different mirror. Only
-    takes effect from the root module, and only once - declaring it more
-    than once (even across separate `bazel_dep`s) is a build error, and one
-    from a dependency is silently ignored, so a library you depend on can't
-    unilaterally change what PlantUML version the rest of your build renders
-    diagrams with.
+    - `url_template` overrides this, e.g. to pin a different mirror. Only takes
+    effect from the root module, and only once - declaring it more than once is
+    a build error, and one from any other module is ignored. If the root module
+    declares none, this module's own default (the newest version in its checksum
+    mirror) applies.
     """,
     attrs = {
         "version": attr.string(mandatory = True, doc = "PlantUML version, e.g. '8059' (see https://repo1.maven.org/maven2/net/sourceforge/plantuml/plantuml/maven-metadata.xml for available versions)."),

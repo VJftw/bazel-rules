@@ -190,8 +190,8 @@
   "moduleExtensions": {
     "@@rules_k8s+//:extensions.bzl%k8s": {
       "general": {
-        "bzlTransitiveDigest": "JtUkXtE88BsAPW78BJL3SjpNIod5ErgRAN+mKTVQUb0=",
-        "usagesDigest": "/fOw0jRceQZwDV0rkZINO9zqHa2a9uw2inDbFzJzwHI=",
+        "bzlTransitiveDigest": "hEOypwZH3PT6iX7F+Nt3j1L+UfMyJ2iZqzZ9Xv5Y1mc=",
+        "usagesDigest": "0BFg7ZGtxU3fBla4NRaxP8VklaA/F4l7IUnSOPqkTKg=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "k8s": {

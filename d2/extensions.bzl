@@ -113,20 +113,26 @@ _d2_platform_repo = repository_rule(
 )
 
 def _d2_ext_impl(module_ctx):
+    # The root module's own request applies - it may declare at most one.
+    # If it declares none, this module's own request (in its MODULE.bazel,
+    # kept at the newest mirrored version) applies instead. Any other
+    # module's request is ignored, the same way a library dependency can't
+    # unilaterally decide what version every consumer's build renders diagrams with.
     tag = None
+    default_tag = None
     for mod in module_ctx.modules:
-        # Only the root module's own request applies, the same way a
-        # library dependency can't unilaterally decide what version every
-        # consumer's build renders diagrams with.
-        if not mod.is_root:
-            continue
         for t in mod.tags.version:
-            if tag != None:
-                fail("d2.version was declared more than once - only one is allowed.")
-            tag = t
+            if mod.is_root:
+                if tag != None:
+                    fail("d2.version was declared more than once by the root module - only one is allowed.")
+                tag = t
+            elif mod.name == "rules_d2":
+                default_tag = t
 
     if tag == None:
-        fail("No d2.version(...) tag declared by the root module - a D2 version must be requested, e.g. d2.version(version = \"0.11.0\").")
+        tag = default_tag
+    if tag == None:
+        fail("No d2.version(...) tag declared - a D2 version must be requested, e.g. d2.version(version = \"0.11.0\").")
 
     # An explicit sha256 always wins, per platform. Otherwise, fall back to
     # the generated mirror in private/versions.bzl (see the bazel-rules
@@ -154,14 +160,16 @@ def _d2_ext_impl(module_ctx):
 _version_tag = tag_class(
     doc = """Requests the D2 version to fetch and register as a toolchain.
 
-    Fetched from D2's GitHub releases by default (`d2lang/d2`, tag
-    `v<version>`) - `url_template` overrides this (a string with literal
+    Fetched from D2's GitHub releases by default (`d2lang/d2`, tag `v<version>`)
+    - `url_template` overrides this (a string with literal
     '{version}'/'{platform}'/'{asset}' placeholders, `platform` e.g.
     'linux_amd64', `asset` D2's own release filename, e.g.
-    'd2-v0.11.0-linux-amd64.tar.gz', substituted via Python-style
-    `.format()`). The archive must have the same layout as D2's own. Only
-    takes effect from the root module, and only once - declaring it more
-    than once is a build error, and one from a dependency is ignored.
+    'd2-v0.11.0-linux-amd64.tar.gz', substituted via Python-style `.format()`).
+    The archive must have the same layout as D2's own. Only takes effect from
+    the root module, and only once - declaring it more than once is a build
+    error, and one from any other module is ignored. If the root module declares
+    none, this module's own default (the newest version in its checksum mirror)
+    applies.
     """,
     attrs = {
         "version": attr.string(mandatory = True, doc = "D2 version, e.g. '0.11.0' (without the leading 'v')."),

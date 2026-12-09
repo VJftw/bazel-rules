@@ -1,6 +1,6 @@
 module(
     name = "rules_k8s",
-    version = "0.1.7",
+    version = "0.2.0",
 )
 
 bazel_dep(name = "platforms", version = "1.0.0")
@@ -20,3 +20,17 @@ local_path_override(
     module_name = "rules_nushell",
     path = "../nushell",
 )
+
+# This module's own default kustomize/helm/kubectl versions - each applies
+# whenever the root module doesn't request that tool's version itself (see
+# extensions.bzl), and the bazel-rules repo's nightly workflow keeps them at
+# the newest mirrored releases. The toolchains are registered here too, so a
+# consumer needs nothing beyond a `bazel_dep` unless it wants specific
+# versions.
+k8s = use_extension("//:extensions.bzl", "k8s")
+k8s.kustomize(version = "5.8.1")
+k8s.helm(version = "3.22.0")
+k8s.kubectl(version = "1.37.1")
+use_repo(k8s, "k8s")
+
+register_toolchains("@k8s//:all")

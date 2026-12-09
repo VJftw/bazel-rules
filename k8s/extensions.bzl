@@ -12,14 +12,11 @@ build-setting/transition machinery) - `kustomize_build`/`helm_template`/
 isn't justified here.
 
 `k8s.kustomize(...)`/`k8s.helm(...)`/`k8s.kubectl(...)` are each declared at
-most once, and only take effect from the root module - the same way
-`plantuml.version` works in rules_plantuml - so a dependency can't
-unilaterally change what version the rest of your build renders manifests
-(or talks to a cluster) with. None of the three is required - a build that
-only uses `kustomize_build` need not declare `k8s.helm(...)`/
-`k8s.kubectl(...)` at all, and so on for any combination; the corresponding
-toolchain type then simply has nothing registered for it, the same as never
-calling `register_toolchains("@k8s//:all")` at all would mean.
+most once, and only take effect from the root module - so a dependency
+can't unilaterally change what version the rest of your build renders
+manifests (or talks to a cluster) with. None of the three is required: for
+any the root module doesn't declare, this module's own default (in its
+MODULE.bazel - the newest version in that tool's checksum mirror) applies.
 """
 
 load("//:private/versions.bzl", "HELM_VERSIONS", "KUBECTL_VERSIONS", "KUSTOMIZE_VERSIONS")
@@ -249,28 +246,27 @@ _k8s_platform_repo = repository_rule(
 )
 
 def _k8s_ext_impl(module_ctx):
-    kustomize_tag = None
-    helm_tag = None
-    kubectl_tag = None
-
+    # Per tool, the root module's own request applies - it may declare at
+    # most one of each. For any it declares none of, this module's own
+    # request (in its MODULE.bazel, kept at the newest mirrored version)
+    # applies instead. Any other module's request is ignored, the same way a
+    # library dependency can't unilaterally decide what version every
+    # consumer's build renders manifests with.
+    root = {"kustomize": None, "helm": None, "kubectl": None}
+    defaults = {"kustomize": None, "helm": None, "kubectl": None}
     for mod in module_ctx.modules:
-        # Only the root module's own request applies, the same way a
-        # library dependency can't unilaterally decide what version every
-        # consumer's build renders manifests with.
-        if not mod.is_root:
-            continue
-        for t in mod.tags.kustomize:
-            if kustomize_tag != None:
-                fail("k8s.kustomize was declared more than once - only one is allowed.")
-            kustomize_tag = t
-        for t in mod.tags.helm:
-            if helm_tag != None:
-                fail("k8s.helm was declared more than once - only one is allowed.")
-            helm_tag = t
-        for t in mod.tags.kubectl:
-            if kubectl_tag != None:
-                fail("k8s.kubectl was declared more than once - only one is allowed.")
-            kubectl_tag = t
+        for tool, tags in [("kustomize", mod.tags.kustomize), ("helm", mod.tags.helm), ("kubectl", mod.tags.kubectl)]:
+            for t in tags:
+                if mod.is_root:
+                    if root[tool] != None:
+                        fail("k8s.{} was declared more than once by the root module - only one is allowed.".format(tool))
+                    root[tool] = t
+                elif mod.name == "rules_k8s":
+                    defaults[tool] = t
+
+    kustomize_tag = root["kustomize"] or defaults["kustomize"]
+    helm_tag = root["helm"] or defaults["helm"]
+    kubectl_tag = root["kubectl"] or defaults["kubectl"]
 
     kustomize_version = kustomize_tag.version if kustomize_tag else ""
     kustomize_url_template = kustomize_tag.url_template if kustomize_tag else ""
@@ -333,8 +329,9 @@ _kustomize_tag = tag_class(
     Fetched from kustomize's GitHub releases by default
     (`kubernetes-sigs/kustomize`, tag `kustomize/v<version>`) - `url_template`
     overrides this. Only takes effect from the root module, and only once -
-    declaring it more than once (even across separate `bazel_dep`s) is a
-    build error, and one from a dependency is silently ignored.
+    declaring it more than once is a build error, and one from any other module
+    is ignored. If the root module declares none, this module's own default (the
+    newest version in its checksum mirror) applies.
     """,
     attrs = {
         "version": attr.string(mandatory = True, doc = "kustomize version, e.g. '5.8.1' (without the leading 'v')."),
@@ -353,10 +350,11 @@ _kustomize_tag = tag_class(
 _helm_tag = tag_class(
     doc = """Requests the helm version to fetch and register as a toolchain.
 
-    Fetched from `get.helm.sh` by default - `url_template` overrides this.
-    Only takes effect from the root module, and only once - declaring it
-    more than once (even across separate `bazel_dep`s) is a build error, and
-    one from a dependency is silently ignored.
+    Fetched from `get.helm.sh` by default - `url_template` overrides this. Only
+    takes effect from the root module, and only once - declaring it more than
+    once is a build error, and one from any other module is ignored. If the root
+    module declares none, this module's own default (the newest version in its
+    checksum mirror) applies.
     """,
     attrs = {
         "version": attr.string(mandatory = True, doc = "helm version, e.g. '3.22.0' (without the leading 'v')."),
@@ -375,12 +373,13 @@ _helm_tag = tag_class(
 _kubectl_tag = tag_class(
     doc = """Requests the kubectl version to fetch and register as a toolchain.
 
-    Fetched from `dl.k8s.io` by default (`https://dl.k8s.io/release/v<version>/bin/<os>/<arch>/kubectl`
-    - see https://kubernetes.io/releases/download/#binaries for the full
-    matrix) - `url_template` overrides this. Only takes effect from the root
-    module, and only once - declaring it more than once (even across
-    separate `bazel_dep`s) is a build error, and one from a dependency is
-    silently ignored.
+    Fetched from `dl.k8s.io` by default
+    (`https://dl.k8s.io/release/v<version>/bin/<os>/<arch>/kubectl` - see
+    https://kubernetes.io/releases/download/#binaries for the full matrix) -
+    `url_template` overrides this. Only takes effect from the root module, and
+    only once - declaring it more than once is a build error, and one from any
+    other module is ignored. If the root module declares none, this module's own
+    default (the newest version in its checksum mirror) applies.
 
     Registering this also generates a ready-to-run `@k8s//:kubectl`
     (`kubectl_binary`) target - see kubectl_binary.bzl.

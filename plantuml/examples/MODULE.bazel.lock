@@ -247,8 +247,8 @@
     },
     "@@rules_plantuml+//:extensions.bzl%plantuml": {
       "general": {
-        "bzlTransitiveDigest": "DYEBfB9a1af7+3Z+M8ovqmU/+hyuPvaAR8j1t7tT3Bk=",
-        "usagesDigest": "f01m+dAzXjrRi4JE/AfKkzUrx0joh7G33ZbwEZotf+g=",
+        "bzlTransitiveDigest": "iCfO2pSbmsVkPlNVWPviqEpN5W56/USX5sG+VGm5g/s=",
+        "usagesDigest": "3F0Fr4J/xFYMNYGLPBhH8/UY2XE+8/nSTs7KHqjTG+o=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "plantuml": {

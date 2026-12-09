@@ -181,20 +181,26 @@ _hugo_platform_repo = repository_rule(
 )
 
 def _hugo_ext_impl(module_ctx):
+    # The root module's own request applies - it may declare at most one.
+    # If it declares none, this module's own request (in its MODULE.bazel,
+    # kept at the newest mirrored version) applies instead. Any other
+    # module's request is ignored, the same way a library dependency can't
+    # unilaterally decide what version every consumer's build renders its site with.
     tag = None
+    default_tag = None
     for mod in module_ctx.modules:
-        # Only the root module's own request applies, the same way a
-        # library dependency can't unilaterally decide what version every
-        # consumer's build renders its site with.
-        if not mod.is_root:
-            continue
         for t in mod.tags.version:
-            if tag != None:
-                fail("hugo.version was declared more than once - only one is allowed.")
-            tag = t
+            if mod.is_root:
+                if tag != None:
+                    fail("hugo.version was declared more than once by the root module - only one is allowed.")
+                tag = t
+            elif mod.name == "rules_hugo":
+                default_tag = t
 
     if tag == None:
-        fail("No hugo.version(...) tag declared by the root module - a Hugo version must be requested, e.g. hugo.version(version = \"0.166.0\").")
+        tag = default_tag
+    if tag == None:
+        fail("No hugo.version(...) tag declared - a Hugo version must be requested, e.g. hugo.version(version = \"0.166.0\").")
 
     if tag.variant not in _VARIANT_INFIXES:
         fail("hugo.version: variant must be one of %s, got %r" % (_VARIANT_INFIXES.keys(), tag.variant))
@@ -227,11 +233,12 @@ _version_tag = tag_class(
     doc = """Requests the Hugo version (and release variant) to fetch and
     register as a toolchain.
 
-    Fetched from Hugo's GitHub releases by default
-    (`gohugoio/hugo`, tag `v<version>`) - `url_template` overrides this.
-    Only takes effect from the root module, and only once - declaring it
-    more than once (even across separate `bazel_dep`s) is a build error, and
-    one from a dependency is silently ignored.
+    Fetched from Hugo's GitHub releases by default (`gohugoio/hugo`, tag
+    `v<version>`) - `url_template` overrides this. Only takes effect from the
+    root module, and only once - declaring it more than once is a build error,
+    and one from any other module is ignored. If the root module declares none,
+    this module's own default (the newest version in its checksum mirror)
+    applies.
     """,
     attrs = {
         "version": attr.string(mandatory = True, doc = "Hugo version, e.g. '0.166.0' (without the leading 'v')."),

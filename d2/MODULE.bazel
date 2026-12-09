@@ -1,6 +1,6 @@
 module(
     name = "rules_d2",
-    version = "0.1.0",
+    version = "0.2.0",
 )
 
 bazel_dep(name = "bazel_skylib", version = "1.8.2")
@@ -21,3 +21,14 @@ local_path_override(
     module_name = "rules_nushell",
     path = "../nushell",
 )
+
+# This module's own default version - applies whenever the root module
+# doesn't request one itself (see extensions.bzl), and the bazel-rules
+# repo's nightly workflow keeps it at the newest mirrored release. The
+# toolchains are registered here too, so a consumer needs nothing beyond a
+# `bazel_dep` unless it wants a specific version.
+d2 = use_extension("//:extensions.bzl", "d2")
+d2.version(version = "0.11.0")
+use_repo(d2, "d2")
+
+register_toolchains("@d2//:all")

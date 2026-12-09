@@ -358,8 +358,8 @@
     },
     "@@rules_opa+//:extensions.bzl%opa": {
       "general": {
-        "bzlTransitiveDigest": "3PtjvXNXImJzD1OBsOviGbsocrd7ERiOTe8c7ps8Cxs=",
-        "usagesDigest": "XJ1NNOMfm9mrDslUPNE2KSZaZVdXvva1B2JRZ4Az9h8=",
+        "bzlTransitiveDigest": "ATkGiUkrzMH1unfh5oWKWsdv9qnjDwT+dMBw+1MSZVk=",
+        "usagesDigest": "9IgmXlXjyKinenzyNr8nCh4LmyJcURkFT3BSQP3pN10=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "opa": {

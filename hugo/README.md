@@ -19,11 +19,10 @@ In your root `MODULE.bazel`:
 ```starlark
 bazel_dep(name = "rules_hugo", version = "0.1.0")
 
+# Optional - rules_hugo requests a default version (the newest it
+# mirrors) and registers the toolchains itself. See Usage below.
 hugo = use_extension("@rules_hugo//:extensions.bzl", "hugo")
 hugo.version(version = "0.166.0")  # see Checksum mirror below for why no sha256
-use_repo(hugo, "hugo")
-
-register_toolchains("@hugo//:all")
 ```
 
 In a `BUILD.bazel` next to your site's `hugo.toml`:
@@ -90,14 +89,12 @@ registry or, later, from BCR directly):
 ```starlark
 bazel_dep(name = "rules_hugo", version = "0.1.0")
 
+# Optional - see below.
 hugo = use_extension("@rules_hugo//:extensions.bzl", "hugo")
 hugo.version(
     version = "0.166.0",  # see https://github.com/gohugoio/hugo/releases
     sha256 = {...},  # optional, but recommended
 )
-use_repo(hugo, "hugo")
-
-register_toolchains("@hugo//:all")
 ```
 
 Before this module has a BCR release, or to develop against an unreleased
@@ -124,6 +121,14 @@ local_path_override(
     path = "../bazel-rules/hugo",
 )
 ```
+
+Only one Hugo version is active in a build. `rules_hugo` itself requests a
+default - the newest version in its checksum mirror, moved to each new release
+as it's mirrored - and registers the toolchains, so no `hugo.version` is
+needed at all. The root module may declare `hugo.version` at most once, and
+its request always wins. Any other module's request is ignored, so a
+dependency can't unilaterally change what version the rest of your build
+builds sites with.
 
 In a `BUILD.bazel` next to your site's `hugo.toml`:
 
@@ -154,8 +159,8 @@ using the same pinned `hugo` version.
   registration order, etc), the same as this repo's other modules.
 - **Single repository, from `MODULE.bazel`'s perspective**: every requested
   version (and release variant - see below) is addressable through one
-  external repository, `@hugo` (see `extensions.bzl`) - just one
-  `use_repo(hugo, "hugo")` and one `register_toolchains("@hugo//:all")`.
+  external repository, `@hugo` (see `extensions.bzl`), whose toolchains
+  this module registers itself.
   Under the hood `@hugo` is a thin hub of `toolchain()` aliases; the real
   binary is fetched lazily, one per platform, only for whichever platform a
   given build's toolchain resolution actually selects - see Supported

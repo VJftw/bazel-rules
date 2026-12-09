@@ -212,8 +212,8 @@
     },
     "@@rules_hugo+//:extensions.bzl%hugo": {
       "general": {
-        "bzlTransitiveDigest": "EMB0+hgDY+uZ+XF34p4cCV/nm9524i59g0swevudBDA=",
-        "usagesDigest": "uGlFjcDD0xhPH1cAQLM6ln6T+pwIO86aL7ubiFsD6pA=",
+        "bzlTransitiveDigest": "H74hvUGpRhbbV1Nij9TLQtKYpMptbsrVzDYwxYLMVEU=",
+        "usagesDigest": "QbDLMLNl3sMv/klppTI9XAp0bsM5Zgj5e4UvXUxqq4I=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "hugo": {

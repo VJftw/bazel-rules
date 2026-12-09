@@ -1,0 +1,34 @@
+module(
+    name = "rules_d2",
+    version = "0.2.0",
+)
+
+bazel_dep(name = "bazel_skylib", version = "1.8.2")
+bazel_dep(name = "platforms", version = "1.0.0")
+
+# A real (non-dev) dependency: d2_diagram runs its build action, and
+# d2_fmt_test its test, via a hermetic nu (from rules_nushell's toolchain)
+# instead of a shell - see private/render.nu and
+# private/fmt_test_runner_template.nu. rules_nushell requests its own default
+# Nushell version and registers its toolchains itself, so nothing more is
+# needed here (or from consumers).
+bazel_dep(name = "rules_nushell", version = "0.1.0")
+
+# rules_nushell lives alongside this module in the bazel-rules monorepo and
+# isn't released yet - only takes effect when this module is the root one
+# (e.g. developing it), and is ignored otherwise.
+local_path_override(
+    module_name = "rules_nushell",
+    path = "../nushell",
+)
+
+# This module's own default version - applies whenever the root module
+# doesn't request one itself (see extensions.bzl), and the bazel-rules
+# repo's nightly workflow keeps it at the newest mirrored release. The
+# toolchains are registered here too, so a consumer needs nothing beyond a
+# `bazel_dep` unless it wants a specific version.
+d2 = use_extension("//:extensions.bzl", "d2")
+d2.version(version = "0.11.0")
+use_repo(d2, "d2")
+
+register_toolchains("@d2//:all")

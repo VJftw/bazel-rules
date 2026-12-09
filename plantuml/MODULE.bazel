@@ -1,6 +1,17 @@
 module(
     name = "rules_plantuml",
-    version = "0.1.4",
+    version = "0.2.0",
 )
 
 bazel_dep(name = "bazel_skylib", version = "1.8.2")
+
+# This module's own default version - applies whenever the root module
+# doesn't request one itself (see extensions.bzl), and the bazel-rules
+# repo's nightly workflow keeps it at the newest mirrored release. The
+# toolchains are registered here too, so a consumer needs nothing beyond a
+# `bazel_dep` unless it wants a specific version.
+plantuml = use_extension("//:extensions.bzl", "plantuml")
+plantuml.version(version = "8059")
+use_repo(plantuml, "plantuml")
+
+register_toolchains("@plantuml//:all")

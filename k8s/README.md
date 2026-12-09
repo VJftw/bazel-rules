@@ -22,13 +22,12 @@ In your root `MODULE.bazel`:
 ```starlark
 bazel_dep(name = "rules_k8s", version = "0.1.0")
 
+# Optional - rules_k8s requests default versions (the newest it
+# mirrors) and registers the toolchains itself. See Usage below.
 k8s = use_extension("@rules_k8s//:extensions.bzl", "k8s")
 k8s.kustomize(version = "5.8.1")  # see Checksum mirror below for why no sha256
 k8s.helm(version = "3.22.0")
 k8s.kubectl(version = "1.37.1")
-use_repo(k8s, "k8s")
-
-register_toolchains("@k8s//:all")
 ```
 
 In a `BUILD.bazel` next to a kustomization:
@@ -115,6 +114,7 @@ registry or, later, from BCR directly):
 ```starlark
 bazel_dep(name = "rules_k8s", version = "0.1.0")
 
+# Optional - see below.
 k8s = use_extension("@rules_k8s//:extensions.bzl", "k8s")
 k8s.kustomize(
     version = "5.8.1",  # see https://github.com/kubernetes-sigs/kustomize/releases
@@ -128,9 +128,6 @@ k8s.kubectl(
     version = "1.37.1",  # see https://dl.k8s.io/release/stable.txt for the latest
     sha256 = {...},  # optional, but recommended
 )
-use_repo(k8s, "k8s")
-
-register_toolchains("@k8s//:all")
 ```
 
 Before this module has a BCR release, or to develop against an unreleased
@@ -157,6 +154,16 @@ local_path_override(
     path = "../bazel-rules/k8s",
 )
 ```
+
+Only one version of each tool is active in a build. `rules_k8s` itself
+requests a default for each - the newest version in its checksum mirrors,
+moved to each new release as it's mirrored - and registers the toolchains, so
+none of `k8s.kustomize`/`k8s.helm`/`k8s.kubectl` is needed at all. The root
+module may declare each at most once, and its request always wins for that
+tool. Any other module's request is ignored, so a dependency can't
+unilaterally change what versions the rest of your build renders manifests
+with. `use_repo(k8s, "k8s")` is only needed to `bazel run @k8s//:kubectl`
+directly (see below).
 
 In a `BUILD.bazel` next to a kustomization:
 
@@ -204,11 +211,11 @@ helm version.
 - **Single repository, from `MODULE.bazel`'s perspective**: every requested
   version is addressable through one external repository, `@k8s` (see
   `extensions.bzl`) - there's no per-tool, per-platform repo to wire up
-  yourself, just one `use_repo(k8s, "k8s")` and one
-  `register_toolchains("@k8s//:all")`. Under the hood `@k8s` is a thin hub of
-  `toolchain()` aliases; the actual archives are fetched lazily, one real
-  repository per platform, only for whichever platform a given build's
-  toolchain resolution actually selects - see Supported platforms below.
+  yourself, and this module registers its toolchains itself. Under the hood
+  `@k8s` is a thin hub of `toolchain()` aliases; the actual archives are
+  fetched lazily, one real repository per platform, only for whichever
+  platform a given build's toolchain resolution actually selects - see
+  Supported platforms below.
 - **Independent tools**: `k8s.kustomize(...)`/`k8s.helm(...)`/
   `k8s.kubectl(...)` are each optional and independent - a build using only
   `kustomize_build` need not declare `k8s.helm(...)`/`k8s.kubectl(...)` at

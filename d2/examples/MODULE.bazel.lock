@@ -190,8 +190,8 @@
   "moduleExtensions": {
     "@@rules_d2+//:extensions.bzl%d2": {
       "general": {
-        "bzlTransitiveDigest": "j0bvo4MeXMJaE+Zn7KdQvEZZmJlWagXasrbjiD+HLgo=",
-        "usagesDigest": "LlYz4oLPwuh4TE2jwm2UIkczHwjWld5LcOdIir8+570=",
+        "bzlTransitiveDigest": "n1V60k/M5DCyPdAHG6TyIjJlgkJD9ytWmE54Pu2/xKA=",
+        "usagesDigest": "NCd6QzPywqiMYEQO0PAObw3u5A30KjQ4TfSObB+Ka08=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "d2": {

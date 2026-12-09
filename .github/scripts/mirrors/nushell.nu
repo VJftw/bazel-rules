@@ -48,9 +48,6 @@ export def mirror []: nothing -> record {
         pins: (
             common extension-pins nushell nushell.version
             | append [
-                # rules_nushell's own request, which applies unless the root
-                # module makes one.
-                {file: [nushell MODULE.bazel], pattern: '(\nnushell\.version\(version = ")([^"]+)("\))'}
                 # The example's test checks it runs the version it requests.
                 {file: [nushell examples app hello_test.nu], pattern: '(assert equal \(version \| get version\) ")([^"]+)(")'}
             ]

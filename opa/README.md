@@ -19,11 +19,10 @@ In your root `MODULE.bazel`:
 ```starlark
 bazel_dep(name = "rules_opa", version = "0.1.0")
 
+# Optional - rules_opa requests a default version (the newest it
+# mirrors) and registers the toolchains itself. See Usage below.
 opa = use_extension("@rules_opa//:extensions.bzl", "opa")
 opa.version(version = "1.20.2")  # see Checksum mirror below for why no sha256
-use_repo(opa, "opa")
-
-register_toolchains("@opa//:all")
 ```
 
 In a `BUILD.bazel` next to your `.rego` files:
@@ -91,14 +90,12 @@ registry or, later, from BCR directly):
 ```starlark
 bazel_dep(name = "rules_opa", version = "0.1.0")
 
+# Optional - see below.
 opa = use_extension("@rules_opa//:extensions.bzl", "opa")
 opa.version(
     version = "1.20.2",  # see https://github.com/open-policy-agent/opa/releases
     sha256 = {...},  # optional, but recommended
 )
-use_repo(opa, "opa")
-
-register_toolchains("@opa//:all")
 ```
 
 Before this module has a BCR release, or to develop against an unreleased
@@ -125,6 +122,14 @@ local_path_override(
     path = "../bazel-rules/opa",
 )
 ```
+
+Only one OPA version is active in a build. `rules_opa` itself requests a
+default - the newest version in its checksum mirror, moved to each new release
+as it's mirrored - and registers the toolchains, so no `opa.version` is needed
+at all. The root module may declare `opa.version` at most once, and its
+request always wins. Any other module's request is ignored, so a dependency
+can't unilaterally change what version the rest of your build evaluates
+policies with.
 
 In a `BUILD.bazel` next to your `.rego` files:
 
@@ -166,8 +171,7 @@ own test suite.
   own toolchains.
 - **Single repository, from `MODULE.bazel`'s perspective**: every requested
   version is addressable through one external repository, `@opa` (see
-  `extensions.bzl`) - just one `use_repo(opa, "opa")` and one
-  `register_toolchains("@opa//:all")`. Under the hood `@opa` is a thin hub of
+  `extensions.bzl`), whose toolchains this module registers itself. Under the hood `@opa` is a thin hub of
   `toolchain()` aliases; the real binary is fetched lazily, one per
   platform, only for whichever platform a given build's toolchain
   resolution actually selects - see Supported platforms below.

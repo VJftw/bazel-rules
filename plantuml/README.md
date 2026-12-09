@@ -19,11 +19,10 @@ In your root `MODULE.bazel`:
 ```starlark
 bazel_dep(name = "rules_plantuml", version = "0.1.0")
 
+# Optional - rules_plantuml requests a default version (the newest it
+# mirrors) and registers the toolchains itself. See Usage below.
 plantuml = use_extension("@rules_plantuml//:extensions.bzl", "plantuml")
 plantuml.version(version = "8059")  # see Checksum mirror below for why no sha256
-use_repo(plantuml, "plantuml")
-
-register_toolchains("@plantuml//:all")
 ```
 
 In a `BUILD.bazel` next to your `.puml` files:
@@ -91,14 +90,12 @@ registry or, later, from BCR directly):
 ```starlark
 bazel_dep(name = "rules_plantuml", version = "0.1.0")
 
+# Optional - see below.
 plantuml = use_extension("@rules_plantuml//:extensions.bzl", "plantuml")
 plantuml.version(
     version = "8059",  # see maven-metadata.xml below for available versions
     sha256 = "85eaaad99d64f0733c9ce46edcf176f2e9e14264556d8bf73fc3847059c00995",
 )
-use_repo(plantuml, "plantuml")
-
-register_toolchains("@plantuml//:all")
 ```
 
 Before this module has a BCR release, or to develop against an unreleased
@@ -126,10 +123,15 @@ local_path_override(
 )
 ```
 
-`plantuml.version` is declared exactly once, from the root module only - the
-same way `terraform.default_script` works in `rules_terraform` - so a
-dependency can't unilaterally change what version the rest of your build
-renders diagrams with. Available versions are listed at
+Only one PlantUML version is active in a build. `rules_plantuml` itself
+requests a default - the newest version in its checksum mirror, moved to each
+new release as it's mirrored - and registers the toolchains, so no
+`plantuml.version` is needed at all. The root module may declare
+`plantuml.version` at most once, and its request always wins. Any other
+module's request is ignored, so a dependency can't unilaterally change what
+version the rest of your build renders diagrams with.
+
+Available versions are listed at
 https://repo1.maven.org/maven2/net/sourceforge/plantuml/plantuml/maven-metadata.xml
 (PlantUML's Maven Central artifact); `sha256` is optional but recommended
 for supply-chain integrity.

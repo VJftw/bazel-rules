@@ -1,7 +1,8 @@
+load("@rules_d2//:defs.bzl", "d2_diagram")
 load("@rules_plantuml//:defs.bzl", "plantuml_diagram")
 
-# Every diagram, rendered into this package - hugo.toml mounts it at
-# /diagrams/ in the site.
+# Every diagram - PlantUML and D2 alike - rendered into this package. hugo.toml
+# mounts it at /diagrams/ in the site.
 [
     plantuml_diagram(
         name = src.removesuffix(".puml"),
@@ -11,8 +12,17 @@ load("@rules_plantuml//:defs.bzl", "plantuml_diagram")
     for src in glob(["*.puml"])
 ]
 
+[
+    d2_diagram(
+        name = src.removesuffix(".d2"),
+        src = src,
+    )
+    for src in glob(["*.d2"])
+]
+
 filegroup(
     name = "diagrams",
-    srcs = [src.removesuffix(".puml") for src in glob(["*.puml"])],
+    srcs = [src.removesuffix(".puml") for src in glob(["*.puml"])] +
+           [src.removesuffix(".d2") for src in glob(["*.d2"])],
     visibility = ["//slides:__pkg__"],
 )

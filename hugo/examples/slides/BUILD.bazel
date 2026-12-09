@@ -26,7 +26,7 @@ hugo_site(
     config = "hugo.toml",
 )
 
-# Checks the deck has its three slides, with both diagrams and reveal.js.
+# Checks the deck has its four slides, with every diagram and reveal.js.
 nu_test(
     name = "public_test",
     src = "public_test.nu",

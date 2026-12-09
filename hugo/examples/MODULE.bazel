@@ -30,12 +30,20 @@ use_repo(hugo, "hugo")
 register_toolchains("@hugo//:all")
 
 # The slides example (//slides): its diagrams are rendered with rules_plantuml
-# (from this monorepo, like rules_hugo above), and reveal.js is downloaded and
-# placed in the site with bazel_lib's copy_to_directory.
+# and rules_d2 (from this monorepo, like rules_hugo above), and reveal.js is
+# downloaded and placed in the site with bazel_lib's copy_to_directory.
 bazel_dep(name = "rules_plantuml", version = "0.1.0")
 local_path_override(
     module_name = "rules_plantuml",
     path = "../../plantuml",
+)
+
+# rules_d2 requests its own default D2 version and registers its toolchains
+# itself, so nothing more is needed for it.
+bazel_dep(name = "rules_d2", version = "0.1.0")
+local_path_override(
+    module_name = "rules_d2",
+    path = "../../d2",
 )
 
 bazel_dep(name = "bazel_lib", version = "3.7.2")

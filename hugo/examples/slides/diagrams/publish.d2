@@ -1,0 +1,18 @@
+direction: right
+
+author: Author {shape: person}
+repo: Git repository
+ci: CI {
+  build: Build {
+    diagrams: Render diagrams
+    site: Build site
+    diagrams -> site: .svg
+  }
+  test: Test
+  build -> test
+}
+site: Static site {shape: cloud}
+
+author -> repo: push
+repo -> ci
+ci -> site: deploy

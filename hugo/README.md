@@ -175,7 +175,7 @@ hugo_site(
     config = "hugo.toml",
     srcs = glob(["content/**", "layouts/**"]) + [
         ":revealjs",
-        "//slides/diagrams",  # plantuml_diagram outputs
+        "//slides/diagrams",  # plantuml_diagram and d2_diagram outputs
     ],
 )
 ```
@@ -185,7 +185,7 @@ from anywhere with a [module mount](https://gohugo.io/configuration/module/#moun
 in `hugo.toml`.
 `examples/slides/` is a complete example: reveal.js slide decks written in
 Markdown (each `---` starts a new slide), with
-[rules_plantuml](../plantuml) diagrams.
+[rules_plantuml](../plantuml) and [rules_d2](../d2) diagrams.
 
 ## How it works
 
@@ -332,5 +332,5 @@ in the bazel-rules repo for more.
   `slides/` is a site of reveal.js slide decks (see Generated files and
   directories above): reveal.js comes from its npm package via
   `http_archive` + `copy_to_directory`, `slides/diagrams/` renders its
-  PlantUML diagrams with `rules_plantuml`, and `slides:public_test` checks the
+  PlantUML and D2 diagrams with `rules_plantuml` and `rules_d2`, and `slides:public_test` checks the
   result.

@@ -3,7 +3,8 @@ name: Nightly
 # Refreshes every module's checksum mirrors (the generated `*versions.bzl`
 # files - see .github/scripts/mirror.nu and each module's README's Checksum
 # mirror section), so newly released tool versions work without an explicit
-# `sha256`.
+# `sha256` - and moves rules_nushell's default Nushell version to the newest
+# one mirrored.
 #
 # Every module's mirrors are refreshed in parallel (one `update` job each),
 # then all of their changes go into a single pull request, `chore: update
@@ -175,8 +176,10 @@ jobs:
           title: ${{ steps.bump.outputs.title }}
           commit-message: ${{ steps.bump.outputs.title }}
           body: |
-            Newly published tool versions, from the checksum mirror scripts
-            (`cd .github && bazel run //scripts:mirror`), for:
+            Newly published tool versions, from the checksum mirrors
+            (`cd .github && bazel run //scripts:mirror`) - with
+            rules_nushell's default Nushell version moving to the newest -
+            for:
 
             ${{ steps.bump.outputs.modules }}
 

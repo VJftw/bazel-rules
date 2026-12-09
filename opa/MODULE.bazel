@@ -1,6 +1,6 @@
 module(
     name = "rules_opa",
-    version = "0.2.0",
+    version = "0.2.1",
 )
 
 bazel_dep(name = "platforms", version = "1.0.0")
@@ -26,7 +26,7 @@ local_path_override(
 # toolchains are registered here too, so a consumer needs nothing beyond a
 # `bazel_dep` unless it wants a specific version.
 opa = use_extension("//:extensions.bzl", "opa")
-opa.version(version = "1.20.2")
+opa.version(version = "1.23.2")
 use_repo(opa, "opa")
 
 register_toolchains("@opa//:all")

@@ -11,6 +11,27 @@ fails verification is skipped entirely, never falls back to unverified.
 """
 
 KUBECTL_VERSIONS = {
+    "1.37.4": {
+        "darwin_amd64": "c05ca5243893c412800aae8f5fbec76408775bc4df5bff20c0d174cc8a51f410",
+        "darwin_arm64": "8d1fa50cc2f7d4bce004a0fd91c3e4d25cb4f8af4ba72c0ca2f6087c594b4e70",
+        "linux_amd64": "dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8",
+        "linux_arm64": "266da77a984d697e61062c7e37ddfee81b95804913ea7e564a9188a04784d871",
+        "windows_amd64": "f167b827e2592ab050128d6d73c6d369fad6e6092b89c27ef1c48b923688acee",
+    },
+    "1.36.8": {
+        "darwin_amd64": "3266fe6a3af0e866d93ec3d81fe2d46b75469f673d03054911918f9f2e7623fd",
+        "darwin_arm64": "b25a51b25b06b80e594916ed7eea9011db3847f10cd12e1c9bf7010084961fb8",
+        "linux_amd64": "ce77dd448bc306a1dee7b5913fa805b2dd1d6039340b8032b17be1b1c0c79f4d",
+        "linux_arm64": "3ad73beb978d0457a1f5368c79dd8bbc0b2205bce24ed74c7a14c305bb7b7beb",
+        "windows_amd64": "e6674d529c08c2baa4dd92e37e4911f673d354c444e92337728b688e026632e5",
+    },
+    "1.35.12": {
+        "darwin_amd64": "b7df868e1fdc3decede81585420833708f79bc31b221c12eaafe30c8f80a9158",
+        "darwin_arm64": "c280c3ea64814f06deba5c8ff4bb8e275d5ea0e58a31bf4c0225fc2e59ef23d1",
+        "linux_amd64": "8f92535a14b567adbda5b48f8192105ad42f53027d9b5f9edb869451809917e6",
+        "linux_arm64": "5b00a68918f73c03b370264504ba5d378b39493d3267130b69f29cab0e019569",
+        "windows_amd64": "df17980a56974926afe33c0389438ec1a189c2e47ae88c94804173ee05ec1e90",
+    },
     "1.37.3": {
         "darwin_amd64": "82db1bc2b466e9f46ed36d609d8c10523a425664e6e648a666df252b9502fe9e",
         "darwin_arm64": "7ac1234e7731e902e5ab2153e2ed29bbe7abddd7b0be5ffd94afb7df47da8f27",

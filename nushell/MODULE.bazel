@@ -1,6 +1,6 @@
 module(
     name = "rules_nushell",
-    version = "0.1.4",
+    version = "0.1.5",
 )
 
 bazel_dep(name = "platforms", version = "1.0.0")
@@ -11,7 +11,7 @@ bazel_dep(name = "platforms", version = "1.0.0")
 # module nor a ruleset that uses Nushell internally (via //:nu.bzl) needs any
 # Nushell configuration of its own beyond a `bazel_dep`.
 nushell = use_extension("//:extensions.bzl", "nushell")
-nushell.version(version = "0.116.0")
+nushell.version(version = "0.117.0")
 use_repo(nushell, "nushell")
 
 register_toolchains("@nushell//:all")

@@ -25,7 +25,7 @@ bazel_dep(name = "rules_nushell", version = "0.1.0")
 # Optional - rules_nushell requests a default version (the newest it
 # mirrors) and registers the toolchains itself. See Usage below.
 nushell = use_extension("@rules_nushell//:extensions.bzl", "nushell")
-nushell.version(version = "0.116.0")  # see Checksum mirror below for why no sha256
+nushell.version(version = "0.117.0")  # see Checksum mirror below for why no sha256
 ```
 
 In a `BUILD.bazel` next to your `.nu` files:
@@ -106,7 +106,7 @@ bazel_dep(name = "rules_nushell", version = "0.1.0")
 # Optional - see below.
 nushell = use_extension("@rules_nushell//:extensions.bzl", "nushell")
 nushell.version(
-    version = "0.116.0",
+    version = "0.117.0",
     # Optional for any version in private/versions.bzl - see Checksum mirror.
     sha256 = {
         "linux_amd64": "7b91aeef575080f4b90405ba4512f4ccd0c21a6fbcd99f18bde3272c75213f00",
@@ -286,7 +286,7 @@ this repo.
 
 ## Checksum mirror
 
-`nushell.version(version = "0.116.0")` needs no `sha256` at all -
+`nushell.version(version = "0.117.0")` needs no `sha256` at all -
 `private/versions.bzl` is a generated `NUSHELL_VERSIONS` dict (version ->
 platform -> sha256) covering every Nushell release that publishes a
 `SHA256SUMS` file (0.99.0 onwards; older versions need an explicit

@@ -22,7 +22,7 @@ hugo = use_extension("@rules_hugo//:extensions.bzl", "hugo")
 # No `sha256` needed - the requested version is already covered by the
 # generated checksum mirror (private/versions.bzl) - see Checksum mirror in the
 # README. Kept at the newest version mirrored by the nightly workflow.
-hugo.version(version = "0.166.0")
+hugo.version(version = "0.172.0")
 use_repo(hugo, "hugo")
 
 register_toolchains("@hugo//:all")

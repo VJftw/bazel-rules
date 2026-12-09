@@ -22,7 +22,7 @@ bazel_dep(name = "rules_opa", version = "0.1.0")
 # Optional - rules_opa requests a default version (the newest it
 # mirrors) and registers the toolchains itself. See Usage below.
 opa = use_extension("@rules_opa//:extensions.bzl", "opa")
-opa.version(version = "1.20.2")  # see Checksum mirror below for why no sha256
+opa.version(version = "1.23.2")  # see Checksum mirror below for why no sha256
 ```
 
 In a `BUILD.bazel` next to your `.rego` files:
@@ -93,7 +93,7 @@ bazel_dep(name = "rules_opa", version = "0.1.0")
 # Optional - see below.
 opa = use_extension("@rules_opa//:extensions.bzl", "opa")
 opa.version(
-    version = "1.20.2",  # see https://github.com/open-policy-agent/opa/releases
+    version = "1.23.2",  # see https://github.com/open-policy-agent/opa/releases
     sha256 = {...},  # optional, but recommended
 )
 ```
@@ -239,7 +239,7 @@ Windows use OPA's only published variant for those platforms.
 
 ## Checksum mirror
 
-`opa.version(version = "1.20.2")` needs no `sha256` at all - `private/versions.bzl`
+`opa.version(version = "1.23.2")` needs no `sha256` at all - `private/versions.bzl`
 is a generated `OPA_VERSIONS` dict (version -> platform -> sha256) covering
 every OPA 1.x release, and `extensions.bzl` falls back to it for any
 platform a `.version()` tag doesn't supply a checksum for itself. An

@@ -23,9 +23,9 @@ k8s = use_extension("@rules_k8s//:extensions.bzl", "k8s")
 # already covered by their own generated checksum mirror (private/versions.bzl)
 # - see Checksum mirror in the README. Each is kept at the newest version
 # mirrored by the nightly workflow.
-k8s.kustomize(version = "5.8.1")
-k8s.helm(version = "3.22.0")
-k8s.kubectl(version = "1.37.1")
+k8s.kustomize(version = "5.8.3")
+k8s.helm(version = "3.22.2")
+k8s.kubectl(version = "1.37.4")
 use_repo(k8s, "k8s")
 
 register_toolchains("@k8s//:all")

@@ -1,0 +1,59 @@
+load("@rules_d2//:defs.bzl", "d2_diagram", "d2_fmt_test")
+load("@rules_nushell//:defs.bzl", "nu_test")
+
+d2_diagram(
+    name = "hello_svg",
+    src = "hello.d2",
+)
+
+d2_diagram(
+    name = "hello_png",
+    src = "hello.d2",
+    format = "png",
+)
+
+d2_diagram(
+    name = "hello_pdf",
+    src = "hello.d2",
+    format = "pdf",
+)
+
+d2_diagram(
+    name = "hello_txt",
+    src = "hello.d2",
+    format = "txt",
+)
+
+# Imports shared/classes.d2, which itself imports shared/colors.d2 - only
+# //shared:classes needs listing, as a d2_library's deps compose
+# transitively.
+d2_diagram(
+    name = "architecture_svg",
+    src = "architecture.d2",
+    layout = "elk",
+    sketch = True,
+    theme = "Terminal",
+    deps = ["//shared:classes"],
+)
+
+# A d2_library works in srcs too - checking its own files and its deps'.
+d2_fmt_test(
+    name = "fmt_test",
+    srcs = [
+        "architecture.d2",
+        "hello.d2",
+        "//shared:classes",
+    ],
+)
+
+nu_test(
+    name = "outputs_test",
+    src = "outputs_test.nu",
+    data = [
+        ":architecture_svg",
+        ":hello_pdf",
+        ":hello_png",
+        ":hello_svg",
+        ":hello_txt",
+    ],
+)

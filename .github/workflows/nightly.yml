@@ -40,6 +40,8 @@ jobs:
             mirrors: plantuml
           - module: k8s
             mirrors: kustomize helm kubectl
+          - module: d2
+            mirrors: d2
           - module: opa
             mirrors: opa
           - module: hugo

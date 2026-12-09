@@ -22,6 +22,9 @@ below) for its own quickstart.
   Terraform toolchains (see its own [README](terraform/README.md)).
 - [`plantuml/`](plantuml/) - `rules_plantuml`: hermetic PlantUML diagram
   rendering (see its own [README](plantuml/README.md)).
+- [`d2/`](d2/) - `rules_d2`: hermetic D2 diagram rendering, with
+  shareable D2 files and a formatting check (see its own
+  [README](d2/README.md)).
 - [`k8s/`](k8s/) - `rules_k8s`: hermetic Kustomize/Helm/kubectl toolchains,
   with rules to render and compose Kubernetes manifests (see its own
   [README](k8s/README.md)).

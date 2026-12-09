@@ -298,13 +298,13 @@ refresh.
 Regenerate it with:
 
 ```console
-$ cd nushell && bazel run //scripts:mirror_nushell_versions
+$ cd .github && bazel run //scripts:mirror -- nushell
 ```
 
 Plain HTTPS-fetched from Nushell's own GitHub release `SHA256SUMS` files, not
 signature-verified - like `rules_hugo`'s own mirror, Nushell doesn't publish
 a signature alongside its checksums. See
-`scripts/mirror_nushell_versions.nu`'s own header comment for more.
+`.github/scripts/mirrors/nushell.nu` in the bazel-rules repo for more.
 
 ## Layout
 
@@ -330,8 +330,6 @@ a signature alongside its checksums. See
   Nushell from another ruleset above.
 - `runfiles/runfiles.nu` - the `runfiles rlocation` module every
   `nu_launcher`-run script can `use`.
-- `scripts/mirror_nushell_versions.nu` (+ its `BUILD.bazel`, a `nu_binary`) -
-  regenerates `private/versions.bzl`.
 - `examples/` - `//lib:greeting`/`//lib:shout` (a `nu_library` depending on
   another one, `use`d relative to the repository root), `//app:hello` (a
   `nu_binary`) and `//app:hello_test` (a `nu_test` using `std/assert`, both

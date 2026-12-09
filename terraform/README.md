@@ -609,23 +609,30 @@ or a platform HashiCorp hasn't published yet.
 Regenerate it with:
 
 ```console
-$ cd terraform && bazel run //scripts:mirror_terraform_versions
+$ cd .github && bazel run //scripts:mirror -- terraform
 ```
 
-(`scripts/mirror_terraform_versions.nu`, logic originally adapted from
+(`.github/scripts/mirrors/terraform.nu` in the bazel-rules repo, logic
+originally adapted from
 [VJftw/bazel_terraform](https://github.com/VJftw/bazel_terraform/blob/main/scripts/mirror_terraform_releases.sh) -
-runs via the same hermetic `nu` as everything else in this module rather
-than bash, though it still shells out to a real `gpg` binary on PATH for
-signature verification). It scrapes releases.hashicorp.com's 1.x
-release list, downloads each
+it shells out to a real `gpg` binary on PATH for signature verification.)
+It scrapes releases.hashicorp.com's 1.x release list, downloads each new
 release's `SHA256SUMS` file, and verifies it against HashiCorp's published
 GPG signature (fetched fresh each run from
 `https://www.hashicorp.com/.well-known/pgp-key.txt`, key `72D7468F` - see
 [HashiCorp's security page](https://www.hashicorp.com/trust/security)) before
 trusting its checksums - a release with a missing or bad signature is
-skipped rather than silently included. Takes about a minute for the full 1.x
-history (~130 releases as of writing); only needs re-running when a new
-Terraform version is released.
+skipped rather than silently included. If that file lists more than one key
+(e.g. during a rotation), a release signed by any of them is accepted.
+
+Only releases that aren't mirrored yet are looked up. To check every
+mirrored version again - e.g. after HashiCorp rotates its signing key - pass
+`--all` (about a minute for the ~140 1.x releases as of writing; see the
+bazel-rules repo's README):
+
+```console
+$ cd .github && bazel run //scripts:mirror -- --all terraform
+```
 
 ### OpenTofu and other forks
 
@@ -770,9 +777,6 @@ first.
   - `private/versions.bzl` - generated `TERRAFORM_VERSIONS` checksum mirror,
     see Checksum mirror above. Not loaded by `defs.bzl`/consumers directly -
     only `extensions.bzl` reads it.
-- `scripts/mirror_terraform_versions.nu` (+ its `BUILD.bazel`, a
-  `nu_binary`) - regenerates `private/versions.bzl`; see Checksum mirror
-  above.
 - `examples/` - `network` (a plain `terraform_module` pinned
   to 1.4.0, using the `hashicorp/random` provider *and* the third-party
   `cloudposse/label/null` registry module internally), `legacy` (a

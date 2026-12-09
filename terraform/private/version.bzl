@@ -45,7 +45,7 @@ def collect_version_tags(mod, platforms, versions, sha256s, version_url_template
 
         # An explicit `sha256` on the tag always wins. Otherwise, fall
         # back to the generated mirror in private/versions.bzl (see
-        # scripts/mirror_terraform_versions.sh) - but only for the
+        # the bazel-rules repo's .github/scripts/mirrors/terraform.nu) - but only for the
         # default (HashiCorp) URL: that mirror's checksums are for
         # HashiCorp's own release archives specifically, so they'd be
         # meaningless (and wrong) for a version fetched from a
@@ -156,7 +156,7 @@ version_tag = tag_class(
     attrs = {
         "version": attr.string(mandatory = True, doc = "Terraform version, e.g. '1.6.0'."),
         "sha256": attr.string_dict(
-            doc = "Map of platform (e.g. 'linux_amd64') to the release archive's sha256, for supply-chain integrity. Optional for any 1.x version already in private/versions.bzl (a GPG-verified mirror covering every 1.x release - see scripts/mirror_terraform_versions.sh), as long as `url_template` isn't set (that mirror is HashiCorp-specific) - otherwise required.",
+            doc = "Map of platform (e.g. 'linux_amd64') to the release archive's sha256, for supply-chain integrity. Optional for any 1.x version already in private/versions.bzl (a GPG-verified mirror covering every 1.x release - see the bazel-rules repo's .github/scripts/mirrors/terraform.nu), as long as `url_template` isn't set (that mirror is HashiCorp-specific) - otherwise required.",
         ),
         "url_template": attr.string(
             doc = "Override the download URL, e.g. for a Terraform-compatible fork like OpenTofu. A string with literal '{version}' and '{platform}' placeholders (platform is e.g. 'linux_amd64') - substituted via Python-style `.format()`. Defaults to HashiCorp's own release URL. Setting this disables the private/versions.bzl checksum-mirror default for `sha256` (see above), since that mirror is specific to HashiCorp's own archives.",

@@ -1,9 +1,9 @@
 name: Nightly
 
 # Refreshes every module's checksum mirrors (the generated `*versions.bzl`
-# files - see each module's `scripts/mirror_*` targets and its README's
-# Checksum mirror section), so newly released tool versions work without an
-# explicit `sha256`.
+# files - see .github/scripts/mirror.nu and each module's README's Checksum
+# mirror section), so newly released tool versions work without an explicit
+# `sha256`.
 #
 # Every module's mirrors are refreshed in parallel (one `update` job each),
 # then all of their changes go into a single pull request, `chore: update
@@ -33,7 +33,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [terraform, plantuml, k8s, opa, hugo, nushell]
+        include:
+          - module: terraform
+            mirrors: terraform
+          - module: plantuml
+            mirrors: plantuml
+          - module: k8s
+            mirrors: kustomize helm kubectl
+          - module: opa
+            mirrors: opa
+          - module: hugo
+            mirrors: hugo
+          - module: nushell
+            mirrors: nushell
     runs-on: ubuntu-latest
     # The mirrors only look up releases published since the last refresh, so
     # this is normally quick - but one that has to verify a lot of new
@@ -53,35 +65,16 @@ jobs:
       - uses: sigstore/cosign-installer@v3
         if: matrix.module == 'k8s'
 
-      - name: Run ${{ matrix.module }}'s mirror scripts
-        working-directory: ${{ matrix.module }}
+      - name: Run ${{ matrix.module }}'s mirrors
+        working-directory: .github
         env:
           # Read-only use of the GitHub API (listing releases) - without it,
           # requests are rate limited to 60 an hour, shared by every job on
           # the runner's IP.
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          for target in $(bazel query --noshow_progress 'attr(name, "^mirror_", //scripts:all)'); do
-            echo "::group::${target}"
-            bazel run --noshow_progress "$target"
-            echo "::endgroup::"
-          done
-
-      # The mirror scripts write plain JSON, but the committed files are
-      # buildifier-formatted - format them the same way, so only an actual
-      # change to the mirrored versions counts as one.
-      - name: Format ${{ matrix.module }}'s mirrors
-        env:
-          BUILDIFIER_VERSION: v10.1.0
-          BUILDIFIER_SHA256: 31b6a8aa1e5c746696788f428729701770ad91925873d8256cb885c60e12c77e
-        run: |
-          set -euo pipefail
-          curl -fsSL -o "$RUNNER_TEMP/buildifier" \
-            "https://github.com/bazel-contrib/buildtools/releases/download/${BUILDIFIER_VERSION}/buildifier-linux-amd64"
-          echo "${BUILDIFIER_SHA256}  ${RUNNER_TEMP}/buildifier" | sha256sum --check --quiet
-          chmod +x "$RUNNER_TEMP/buildifier"
-          git ls-files -z -- "${{ matrix.module }}/*versions.bzl" | xargs -0 --no-run-if-empty "$RUNNER_TEMP/buildifier"
+          MIRRORS: ${{ matrix.mirrors }}
+        # MIRRORS is deliberately unquoted - one argument per mirror.
+        run: bazel run --noshow_progress //scripts:mirror -- $MIRRORS
 
       # Handed to the pull-request job below as a patch - only if there's
       # anything in it.
@@ -181,7 +174,7 @@ jobs:
           commit-message: ${{ steps.bump.outputs.title }}
           body: |
             Newly published tool versions, from the checksum mirror scripts
-            (`bazel run //scripts:mirror_*`), for:
+            (`cd .github && bazel run //scripts:mirror`), for:
 
             ${{ steps.bump.outputs.modules }}
 

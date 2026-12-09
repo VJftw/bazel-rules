@@ -74,7 +74,7 @@ def _plantuml_ext_impl(module_ctx):
         fail("No plantuml.version(...) tag declared by the root module - a PlantUML version must be requested, e.g. plantuml.version(version = \"8059\").")
 
     # An explicit sha256 always wins. Otherwise, fall back to the generated
-    # mirror in private/versions.bzl (see scripts/mirror_plantuml_versions.py)
+    # mirror in private/versions.bzl (see the bazel-rules repo's .github/scripts/mirrors/plantuml.nu)
     # - but only for the default (Maven Central) URL: that mirror's checksum
     # is for that specific jar, so it'd be meaningless (and wrong) for a
     # version fetched from a `url_template` override.
@@ -101,7 +101,7 @@ _version_tag = tag_class(
     """,
     attrs = {
         "version": attr.string(mandatory = True, doc = "PlantUML version, e.g. '8059' (see https://repo1.maven.org/maven2/net/sourceforge/plantuml/plantuml/maven-metadata.xml for available versions)."),
-        "sha256": attr.string(doc = "The jar's sha256, for supply-chain integrity. Optional for any version already in private/versions.bzl (a mirror covering every published version, computed by downloading and hashing each jar - see scripts/mirror_plantuml_versions.py, since Maven Central publishes no checksum/signature for this artifact at all) as long as `url_template` isn't set (that mirror's checksums are for the real Maven Central artifact specifically) - otherwise required."),
+        "sha256": attr.string(doc = "The jar's sha256, for supply-chain integrity. Optional for any version already in private/versions.bzl (a mirror covering every published version, computed by downloading and hashing each jar - see the bazel-rules repo's .github/scripts/mirrors/plantuml.nu, since Maven Central publishes no checksum/signature for this artifact at all) as long as `url_template` isn't set (that mirror's checksums are for the real Maven Central artifact specifically) - otherwise required."),
         "url_template": attr.string(
             doc = "Override the download URL - a string with a literal '{version}' placeholder, substituted via Python-style `.format()`. Defaults to the Maven Central artifact URL. Setting this disables the private/versions.bzl mirror default for `sha256` (see above), since that mirror is specific to the real Maven Central artifact.",
         ),

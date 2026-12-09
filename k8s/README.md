@@ -416,35 +416,30 @@ None of `k8s.kustomize(...)`/`k8s.helm(...)`/`k8s.kubectl(...)` need a
 `sha256` at all for a version already covered by that tool's own generated
 mirror:
 
-- `private/kustomize_versions.bzl` - every kustomize 5.x release
-  (`scripts/mirror_kustomize_versions.nu`).
-- `private/helm_versions.bzl` - every Helm 3.x release
-  (`scripts/mirror_helm_versions.nu`), **GPG-verified** against Helm's own
+- `private/kustomize_versions.bzl` - every kustomize 5.x release.
+- `private/helm_versions.bzl` - every Helm 3.x release, **GPG-verified**
+  against Helm's own
   published `KEYS` file (kustomize publishes plain checksums with no
   signature alongside at all).
-- `private/kubectl_versions.bzl` - every kubectl 1.x release
-  (`scripts/mirror_kubectl_versions.nu`), **cosign-verified** (sigstore
-  keyless signing - Kubernetes' real integrity mechanism, not GPG) for any
-  release that has a signature. Unlike the other two mirrors, this one is
-  incremental: only versions *not already in the file* are ever fetched, and
-  existing entries are carried over untouched, never re-verified. Real
-  cosign verification is over the full binary, not a small checksum file -
-  Kubernetes has backported signing to ~180 historical patch releases, and
-  verifying all of them for every platform on every refresh would mean
-  downloading on the order of 900 full kubectl binaries (tens of GB) each
-  time. Only ever verifying genuinely *new* releases as they ship keeps a
-  normal refresh cheap (typically zero downloads) without that one-time
-  cost - see `scripts/mirror_kubectl_versions.nu`'s own header comment for the
-  full reasoning (including the identity/issuer this verifies against, and
-  where that came from - it isn't published anywhere as plainly as Helm's
-  `KEYS` file). A release with no signature (older releases, or any that
-  just don't have one) falls back to a plain-HTTPS checksum fetch, same as
-  kustomize's mirror.
+- `private/kubectl_versions.bzl` - every kubectl 1.x release,
+  **cosign-verified** (sigstore keyless signing - Kubernetes' real integrity
+  mechanism, not GPG) for any release that has a signature. Real cosign
+  verification is over the full binary, not a small checksum file -
+  Kubernetes has backported signing to ~180 historical patch releases, so
+  verifying all of them for every platform would mean downloading on the
+  order of 900 full kubectl binaries (tens of GB). Like every mirror, a
+  refresh only looks up releases that aren't mirrored yet, which keeps it
+  cheap (typically zero downloads) - only `--all` (see the bazel-rules
+  repo's README) verifies every release again. See
+  `.github/scripts/mirrors/kubectl.nu` in the bazel-rules repo for the
+  identity/issuer this verifies against, and where that came from - it
+  isn't published anywhere as plainly as Helm's `KEYS` file. A release with
+  no signature (older releases, or any that just don't have one) falls back
+  to a plain-HTTPS checksum fetch, same as kustomize's mirror.
 
 `private/versions.bzl` itself is hand-written, not generated - it just
 re-exports all three, so `extensions.bzl` has one stable entry point despite
-three independent scripts each owning their own file (so they never race or
-clobber each other's data if you regenerate more than one at a time).
+each tool's mirror owning its own file.
 `extensions.bzl` falls back to whichever mirror applies for a `.kustomize()`/
 `.helm()`/`.kubectl()` tag that doesn't supply a `sha256` for a given
 platform - an explicit `sha256` on the tag always overrides this, per
@@ -453,9 +448,9 @@ platform.
 Regenerate any of them with:
 
 ```console
-$ cd k8s && bazel run //scripts:mirror_kustomize_versions
-$ cd k8s && bazel run //scripts:mirror_helm_versions
-$ cd k8s && bazel run //scripts:mirror_kubectl_versions  # needs a real `cosign` binary on PATH
+$ cd .github && bazel run //scripts:mirror -- kustomize
+$ cd .github && bazel run //scripts:mirror -- helm
+$ cd .github && bazel run //scripts:mirror -- kubectl  # needs a real `cosign` binary on PATH
 ```
 
 ## Windows
@@ -515,9 +510,6 @@ unverified.
     each tool's own generated checksum mirror, see Checksum mirror above.
     Not loaded by `defs.bzl`/consumers directly - only `extensions.bzl`
     (via `private/versions.bzl`) reads them.
-- `scripts/mirror_kustomize_versions.nu`/`mirror_helm_versions.nu`/
-  `mirror_kubectl_versions.nu` (+ a `BUILD.bazel` with one `nu_binary` each) -
-  regenerate the three files above; see Checksum mirror above.
 - `examples/` - `base`/`overlay` (a kustomize base + overlay demonstrating a
   cross-package `resources: [../base]` reference via a plain `filegroup`),
   `chart` (a minimal Helm chart), `chart_kustomize` (feeds `chart`'s output

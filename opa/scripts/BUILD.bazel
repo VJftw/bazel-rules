@@ -1,6 +1,0 @@
-load("@rules_nushell//:defs.bzl", "nu_binary")
-
-nu_binary(
-    name = "mirror_opa_versions",
-    src = "mirror_opa_versions.nu",
-)

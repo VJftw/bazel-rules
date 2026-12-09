@@ -22,8 +22,8 @@ In your root `MODULE.bazel`:
 ```starlark
 bazel_dep(name = "rules_nushell", version = "0.1.0")
 
-# Optional - rules_nushell requests a default version (0.116.0) and
-# registers the toolchains itself. See Usage below.
+# Optional - rules_nushell requests a default version (the newest it
+# mirrors) and registers the toolchains itself. See Usage below.
 nushell = use_extension("@rules_nushell//:extensions.bzl", "nushell")
 nushell.version(version = "0.116.0")  # see Checksum mirror below for why no sha256
 ```
@@ -140,7 +140,8 @@ local_path_override(
 ```
 
 Only one Nushell version is active in a build. `rules_nushell` itself
-requests a default (0.116.0) and registers the toolchains, so no
+requests a default - the newest version in its checksum mirror, moved to
+each new release as it's mirrored - and registers the toolchains, so no
 `nushell.version` is needed at all. The root module may declare
 `nushell.version` at most once, and its request always wins - so a
 dependency can't unilaterally change what version the rest of your build

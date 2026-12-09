@@ -45,6 +45,12 @@ export def mirror []: nothing -> record {
         name: "Nushell"
         file: [nushell private versions.bzl]
         variable: NUSHELL_VERSIONS
+        # rules_nushell's own request, which applies unless the root module
+        # makes one.
+        default: {
+            file: [nushell MODULE.bazel]
+            pattern: '(\nnushell\.version\(version = ")([^"]+)("\))'
+        }
         description: {|ctx| [
             "A mirror of Nushell release checksums, fetched plain-HTTPS from Nushell's"
             "own GitHub release `SHA256SUMS` files (not signature-verified - Nushell"

@@ -25,9 +25,9 @@ bazel_dep(name = "rules_k8s", version = "0.1.0")
 # Optional - rules_k8s requests default versions (the newest it
 # mirrors) and registers the toolchains itself. See Usage below.
 k8s = use_extension("@rules_k8s//:extensions.bzl", "k8s")
-k8s.kustomize(version = "5.8.1")  # see Checksum mirror below for why no sha256
-k8s.helm(version = "3.22.0")
-k8s.kubectl(version = "1.37.1")
+k8s.kustomize(version = "5.8.3")  # see Checksum mirror below for why no sha256
+k8s.helm(version = "3.22.2")
+k8s.kubectl(version = "1.37.4")
 ```
 
 In a `BUILD.bazel` next to a kustomization:
@@ -117,15 +117,15 @@ bazel_dep(name = "rules_k8s", version = "0.1.0")
 # Optional - see below.
 k8s = use_extension("@rules_k8s//:extensions.bzl", "k8s")
 k8s.kustomize(
-    version = "5.8.1",  # see https://github.com/kubernetes-sigs/kustomize/releases
+    version = "5.8.3",  # see https://github.com/kubernetes-sigs/kustomize/releases
     sha256 = {...},  # optional, but recommended
 )
 k8s.helm(
-    version = "3.22.0",  # see https://github.com/helm/helm/releases
+    version = "3.22.2",  # see https://github.com/helm/helm/releases
     sha256 = {...},  # optional, but recommended
 )
 k8s.kubectl(
-    version = "1.37.1",  # see https://dl.k8s.io/release/stable.txt for the latest
+    version = "1.37.4",  # see https://dl.k8s.io/release/stable.txt for the latest
     sha256 = {...},  # optional, but recommended
 )
 ```
@@ -345,7 +345,7 @@ target can itself be a `deps` entry of another one.
 
 ## Running kubectl
 
-Declaring `k8s.kubectl(version = "1.37.1", ...)` in `MODULE.bazel` is
+Declaring `k8s.kubectl(version = "1.37.4", ...)` in `MODULE.bazel` is
 enough on its own - it generates a ready-to-use `@k8s//:kubectl` target, so:
 
 ```console

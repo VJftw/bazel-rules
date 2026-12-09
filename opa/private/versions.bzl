@@ -9,6 +9,20 @@ an explicit `sha256` on the tag always overrides this.
 """
 
 OPA_VERSIONS = {
+    "1.23.2": {
+        "linux_amd64": "287fd4055e516c612d6beaf04d29413cdea2c3bcbac57d8e0b385f83ec025c5b",
+        "linux_arm64": "180f52928b6463ea98c00888bcc2b099cfe2a0bbe1ba167d30c3fe9a1ea050cb",
+        "darwin_amd64": "69ba51f90105339b3803f57a855d01f8db1480616cd2a35d5630c3063aac1358",
+        "darwin_arm64": "be2c309fcc165ff6a8b265ff04b5e96be8b7898c9e3f655542d3a40999479088",
+        "windows_amd64": "756e0cef0728faa766bdb3658398cc2217d54d131f8a9fb1fe1736f1172b9f56",
+    },
+    "1.23.1": {
+        "linux_amd64": "28e00fd0db09f55ebed607fbb8b94071ade8a01b98827a8133657b576220e237",
+        "linux_arm64": "6fa7e7d9b462956b8de01b2e9a309290651c8b2c3c92558b8e3ef2df6d9c16a3",
+        "darwin_amd64": "1cf4c494e065152b9c3dd84d4730a6b786dad67e33dfd2a81929d7465809367d",
+        "darwin_arm64": "f81b5ecd1c91bceed8fd102d7125be21d21aa7e6ed619974183a734c87208e02",
+        "windows_amd64": "7a16f0423a111532cf809673debc6eceb819466d148e90219d8dc2cfb64e0acc",
+    },
     "1.23.0": {
         "linux_amd64": "5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a",
         "linux_arm64": "488a597d39a09eb2909663f75d6ab918bcf38cd31a67c4475eb73313938fbd6b",

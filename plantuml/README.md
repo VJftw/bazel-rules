@@ -22,7 +22,7 @@ bazel_dep(name = "rules_plantuml", version = "0.1.0")
 # Optional - rules_plantuml requests a default version (the newest it
 # mirrors) and registers the toolchains itself. See Usage below.
 plantuml = use_extension("@rules_plantuml//:extensions.bzl", "plantuml")
-plantuml.version(version = "8059")  # see Checksum mirror below for why no sha256
+plantuml.version(version = "1.2026.10")  # see Checksum mirror below for why no sha256
 ```
 
 In a `BUILD.bazel` next to your `.puml` files:
@@ -93,7 +93,7 @@ bazel_dep(name = "rules_plantuml", version = "0.1.0")
 # Optional - see below.
 plantuml = use_extension("@rules_plantuml//:extensions.bzl", "plantuml")
 plantuml.version(
-    version = "8059",  # see maven-metadata.xml below for available versions
+    version = "1.2026.10",  # see maven-metadata.xml below for available versions
     sha256 = "85eaaad99d64f0733c9ce46edcf176f2e9e14264556d8bf73fc3847059c00995",
 )
 ```
@@ -172,7 +172,7 @@ JVM.
 
 ## Checksum mirror
 
-`plantuml.version(version = "8059")` needs no `sha256` at all -
+`plantuml.version(version = "1.2026.10")` needs no `sha256` at all -
 `private/versions.bzl` is a generated `PLANTUML_VERSIONS` dict (version ->
 sha256) covering every published PlantUML release, and `extensions.bzl`
 falls back to it for a `.version()` tag that doesn't supply one. An explicit

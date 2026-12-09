@@ -1,6 +1,6 @@
 module(
     name = "rules_plantuml",
-    version = "0.2.0",
+    version = "0.2.1",
 )
 
 bazel_dep(name = "bazel_skylib", version = "1.8.2")
@@ -11,7 +11,7 @@ bazel_dep(name = "bazel_skylib", version = "1.8.2")
 # toolchains are registered here too, so a consumer needs nothing beyond a
 # `bazel_dep` unless it wants a specific version.
 plantuml = use_extension("//:extensions.bzl", "plantuml")
-plantuml.version(version = "8059")
+plantuml.version(version = "1.2026.10")
 use_repo(plantuml, "plantuml")
 
 register_toolchains("@plantuml//:all")

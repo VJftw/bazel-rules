@@ -14,7 +14,7 @@ nushell = use_extension("@rules_nushell//:extensions.bzl", "nushell")
 # No `sha256` needed - the requested version is already covered by the
 # generated checksum mirror (private/versions.bzl) - see Checksum mirror in the
 # README. Kept at the newest version mirrored by the nightly workflow.
-nushell.version(version = "0.116.0")
+nushell.version(version = "0.117.0")
 use_repo(nushell, "nushell")
 
 register_toolchains("@nushell//:all")

@@ -1,6 +1,6 @@
 module(
     name = "rules_k8s",
-    version = "0.2.0",
+    version = "0.2.1",
 )
 
 bazel_dep(name = "platforms", version = "1.0.0")
@@ -28,9 +28,9 @@ local_path_override(
 # consumer needs nothing beyond a `bazel_dep` unless it wants specific
 # versions.
 k8s = use_extension("//:extensions.bzl", "k8s")
-k8s.kustomize(version = "5.8.1")
-k8s.helm(version = "3.22.0")
-k8s.kubectl(version = "1.37.1")
+k8s.kustomize(version = "5.8.3")
+k8s.helm(version = "3.22.2")
+k8s.kubectl(version = "1.37.4")
 use_repo(k8s, "k8s")
 
 register_toolchains("@k8s//:all")

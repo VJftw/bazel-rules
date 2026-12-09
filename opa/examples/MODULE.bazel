@@ -22,7 +22,7 @@ opa = use_extension("@rules_opa//:extensions.bzl", "opa")
 # No `sha256` needed - the requested version is already covered by the
 # generated checksum mirror (private/versions.bzl) - see Checksum mirror in the
 # README. Kept at the newest version mirrored by the nightly workflow.
-opa.version(version = "1.20.2")
+opa.version(version = "1.23.2")
 use_repo(opa, "opa")
 
 register_toolchains("@opa//:all")

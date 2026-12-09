@@ -328,7 +328,7 @@
     "@@rules_hugo+//:extensions.bzl%hugo": {
       "general": {
         "bzlTransitiveDigest": "EI7q5tn/7r6A8IS3meNqQXc97a8jrwvW8Sg3lpAbfRw=",
-        "usagesDigest": "hDVOVRKpJe9xqu7Kke7+H1c8T1Iy1sWjEQorG7gWZ0Y=",
+        "usagesDigest": "xPQlsoq+2IWQQzXjPGcoz+qy8BiMY3/tGqmReTh2Jes=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "hugo": {

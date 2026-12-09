@@ -201,7 +201,7 @@ def _hugo_ext_impl(module_ctx):
 
     # An explicit sha256 always wins, per platform. Otherwise, fall back to
     # the generated mirror in private/versions.bzl (see
-    # scripts/mirror_hugo_versions.py) - but only for the default (GitHub
+    # the bazel-rules repo's .github/scripts/mirrors/hugo.nu) - but only for the default (GitHub
     # release) URL and the default "extended" variant: the mirror only
     # covers that one variant's official checksums, so it'd be meaningless
     # (and wrong) for a `url_template` override or a different `variant`.
@@ -241,7 +241,7 @@ _version_tag = tag_class(
             doc = "Which release build to fetch - 'extended' (the default) adds Sass/SCSS support most themes expect; 'hugo' is the plain build; 'extended_withdeploy'/'withdeploy' additionally bundle `hugo deploy` cloud-publishing support. The generated checksum mirror (see private/versions.bzl) only covers 'extended' - any other variant always needs an explicit `sha256`.",
         ),
         "sha256": attr.string_dict(
-            doc = "Map of platform (e.g. 'linux_amd64', 'darwin_universal') to the release archive's sha256, for supply-chain integrity. Optional for the 'extended' variant of any version already in private/versions.bzl (see scripts/mirror_hugo_versions.py) as long as `url_template` isn't set - otherwise required.",
+            doc = "Map of platform (e.g. 'linux_amd64', 'darwin_universal') to the release archive's sha256, for supply-chain integrity. Optional for the 'extended' variant of any version already in private/versions.bzl (see the bazel-rules repo's .github/scripts/mirrors/hugo.nu) as long as `url_template` isn't set - otherwise required.",
         ),
         "url_template": attr.string(
             doc = "Override the download URL - a string with literal '{version}'/'{asset}' placeholders ('{asset}' is Hugo's own release filename for the requested version/variant/platform, e.g. 'hugo_extended_0.166.0_linux-amd64.tar.gz'), substituted via Python-style `.format()`. Defaults to Hugo's own GitHub release URL. Setting this disables the private/versions.bzl mirror default for `sha256` (see above).",

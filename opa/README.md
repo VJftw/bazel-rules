@@ -246,14 +246,14 @@ published yet.
 Regenerate it with:
 
 ```console
-$ cd opa && bazel run //scripts:mirror_opa_versions
+$ cd .github && bazel run //scripts:mirror -- opa
 ```
 
 Plain HTTPS-fetched from OPA's own GitHub release `.sha256` files, not
 signature-verified - unlike `rules_terraform`'s own mirror (GPG-verified
 against HashiCorp's published signature) or `rules_k8s`'s Helm mirror
 (likewise GPG-verified), OPA doesn't publish a signature alongside its
-checksums. See `scripts/mirror_opa_versions.nu`'s own header comment for
+checksums. See `.github/scripts/mirrors/opa.nu` in the bazel-rules repo for
 more.
 
 ## Layout
@@ -280,8 +280,6 @@ more.
   - `private/versions.bzl` - generated `OPA_VERSIONS` checksum mirror, see
     Checksum mirror above. Not loaded by `defs.bzl`/consumers directly -
     only `extensions.bzl` reads it.
-- `scripts/mirror_opa_versions.nu` (+ its `BUILD.bazel`, a `nu_binary`) -
-  regenerates `private/versions.bzl`; see Checksum mirror above.
 - `examples/` - `policy/` (a minimal `authz.rego`/`authz_test.rego` pair,
   wired up as `bundle` (`opa_build`), `allow_get` (`opa_eval`, gated with
   `fail_undefined = True`), and `authz_test` (`opa_test`)). Its own separate

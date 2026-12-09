@@ -339,7 +339,7 @@ _kustomize_tag = tag_class(
     attrs = {
         "version": attr.string(mandatory = True, doc = "kustomize version, e.g. '5.8.1' (without the leading 'v')."),
         "sha256": attr.string_dict(
-            doc = "Map of platform (e.g. 'linux_amd64') to the release archive's sha256, for supply-chain integrity. Optional for any 5.x version already in private/kustomize_versions.bzl (a mirror covering every 5.x release - see scripts/mirror_kustomize_versions.py) as long as `url_template` isn't set (that mirror is specific to kustomize's own official release process) - otherwise required.",
+            doc = "Map of platform (e.g. 'linux_amd64') to the release archive's sha256, for supply-chain integrity. Optional for any 5.x version already in private/kustomize_versions.bzl (a mirror covering every 5.x release - see the bazel-rules repo's .github/scripts/mirrors/kustomize.nu) as long as `url_template` isn't set (that mirror is specific to kustomize's own official release process) - otherwise required.",
         ),
         "url_template": attr.string(
             doc = "Override the download URL - a string with literal '{version}'/'{platform}'/'{ext}' placeholders ('{platform}' e.g. 'linux_amd64', '{ext}' 'tar.gz' or 'zip' on Windows), substituted via Python-style `.format()`. Defaults to kustomize's own GitHub release URL. Setting this disables the private/kustomize_versions.bzl mirror default for `sha256` (see above), since that mirror is specific to kustomize's own official release process.",
@@ -361,7 +361,7 @@ _helm_tag = tag_class(
     attrs = {
         "version": attr.string(mandatory = True, doc = "helm version, e.g. '3.22.0' (without the leading 'v')."),
         "sha256": attr.string_dict(
-            doc = "Map of platform (e.g. 'linux_amd64') to the release archive's sha256, for supply-chain integrity. Optional for any 3.x version already in private/helm_versions.bzl (a GPG-verified mirror covering every 3.x release - see scripts/mirror_helm_versions.py) as long as `url_template` isn't set (that mirror is specific to Helm's own official release process) - otherwise required.",
+            doc = "Map of platform (e.g. 'linux_amd64') to the release archive's sha256, for supply-chain integrity. Optional for any 3.x version already in private/helm_versions.bzl (a GPG-verified mirror covering every 3.x release - see the bazel-rules repo's .github/scripts/mirrors/helm.nu) as long as `url_template` isn't set (that mirror is specific to Helm's own official release process) - otherwise required.",
         ),
         "url_template": attr.string(
             doc = "Override the download URL - a string with literal '{version}'/'{platform_dash}'/'{ext}' placeholders ('{platform_dash}' e.g. 'linux-amd64', '{ext}' 'tar.gz' or 'zip' on Windows), substituted via Python-style `.format()`. Defaults to helm's own `get.helm.sh` release URL. Setting this disables the private/helm_versions.bzl mirror default for `sha256` (see above), since that mirror is specific to Helm's own official release process.",
@@ -388,7 +388,7 @@ _kubectl_tag = tag_class(
     attrs = {
         "version": attr.string(mandatory = True, doc = "kubectl version, e.g. '1.37.1' (without the leading 'v') - see https://dl.k8s.io/release/stable.txt for the latest."),
         "sha256": attr.string_dict(
-            doc = "Map of platform (e.g. 'linux_amd64') to the binary's sha256, for supply-chain integrity. Optional for any 1.x version already in private/kubectl_versions.bzl (a mirror covering every 1.x release - see scripts/mirror_kubectl_versions.py) as long as `url_template` isn't set (that mirror is specific to kubectl's own official binaries) - otherwise required.",
+            doc = "Map of platform (e.g. 'linux_amd64') to the binary's sha256, for supply-chain integrity. Optional for any 1.x version already in private/kubectl_versions.bzl (a mirror covering every 1.x release - see the bazel-rules repo's .github/scripts/mirrors/kubectl.nu) as long as `url_template` isn't set (that mirror is specific to kubectl's own official binaries) - otherwise required.",
         ),
         "url_template": attr.string(
             doc = "Override the download URL - a string with literal '{version}'/'{os}'/'{arch}'/'{ext}' placeholders ('{os}'/'{arch}' e.g. 'linux'/'amd64' - unlike kustomize's/helm's own single '{platform}'/'{platform_dash}' placeholder, kubectl's own URL scheme splits these into separate path segments; '{ext}' is '.exe' on Windows, appended directly to the binary name, not a separate archive suffix), substituted via Python-style `.format()`. Defaults to kubectl's own `dl.k8s.io` release URL. Setting this disables the private/kubectl_versions.bzl mirror default for `sha256` (see above), since that mirror is specific to kubectl's own official binaries.",

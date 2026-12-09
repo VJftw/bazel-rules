@@ -166,7 +166,7 @@ def _nushell_ext_impl(module_ctx):
 
     # An explicit sha256 always wins, per platform. Otherwise, fall back to
     # the generated mirror in private/versions.bzl (see
-    # scripts/mirror_nushell_versions.py) - but only for the default (GitHub
+    # the bazel-rules repo's .github/scripts/mirrors/nushell.nu) - but only for the default (GitHub
     # release) URL: that mirror's checksums are for Nushell's own official
     # archives specifically, so they'd be meaningless (and wrong) for a
     # version fetched from a `url_template` override.
@@ -200,7 +200,7 @@ _version_tag = tag_class(
     attrs = {
         "version": attr.string(mandatory = True, doc = "Nushell version, e.g. '0.116.0'."),
         "sha256": attr.string_dict(
-            doc = "Map of platform (e.g. 'linux_amd64') to the release archive's sha256, for supply-chain integrity. Optional for any version already in private/versions.bzl (see scripts/mirror_nushell_versions.py) as long as `url_template` isn't set - otherwise required.",
+            doc = "Map of platform (e.g. 'linux_amd64') to the release archive's sha256, for supply-chain integrity. Optional for any version already in private/versions.bzl (see the bazel-rules repo's .github/scripts/mirrors/nushell.nu) as long as `url_template` isn't set - otherwise required.",
         ),
         "url_template": attr.string(
             doc = "Override the download URL - a string with literal '{version}'/'{asset}' placeholders ('{asset}' is Nushell's own release filename for the requested version/platform, e.g. 'nu-0.116.0-x86_64-unknown-linux-musl.tar.gz'), substituted via Python-style `.format()`. Defaults to Nushell's own GitHub release URL. Setting this disables the private/versions.bzl mirror default for `sha256` (see above).",

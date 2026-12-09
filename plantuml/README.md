@@ -180,14 +180,14 @@ newer than the last mirror refresh.
 Regenerate it with:
 
 ```console
-$ cd plantuml && bazel run //scripts:mirror_plantuml_versions
+$ cd .github && bazel run //scripts:mirror -- plantuml
 ```
 
 Unlike every other mirror in this repo, Maven Central publishes no
 checksum or signature file for this artifact at all (verified empirically),
 so this one is computed by downloading each version's own jar and hashing
 it locally, rather than fetching/verifying a published one - see
-`scripts/mirror_plantuml_versions.nu`'s own header comment for more.
+`.github/scripts/mirrors/plantuml.nu` in the bazel-rules repo for more.
 [`rules_nushell`](../nushell/README.md) (which runs that script) is a
 `dev_dependency` of this module's own `MODULE.bazel` for this reason -
 `plantuml_diagram`/`plantuml_library` themselves are pure JVM and need no
@@ -220,8 +220,6 @@ Nushell at all, so a consumer of this module never sees that dependency.
   - `private/versions.bzl` - generated `PLANTUML_VERSIONS` checksum mirror,
     see Checksum mirror above. Not loaded by `defs.bzl`/consumers directly -
     only `extensions.bzl` reads it.
-- `scripts/mirror_plantuml_versions.nu` (+ its `BUILD.bazel`, a `nu_binary`) -
-  regenerates `private/versions.bzl`; see Checksum mirror above.
 - `examples/` - `hello_svg`/`hello_png`, rendering a trivial sequence
   diagram in both formats; `theme_colors`/`theme`/`themed_svg`, demonstrating
   a `plantuml_library` depending on another one, with `themed_svg` only

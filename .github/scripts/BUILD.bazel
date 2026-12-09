@@ -4,3 +4,10 @@ nu_binary(
     name = "registry",
     src = "registry.nu",
 )
+
+# The modules' checksum mirrors - see mirror.nu.
+nu_binary(
+    name = "mirror",
+    src = "mirror.nu",
+    deps = ["//scripts/mirrors"],
+)

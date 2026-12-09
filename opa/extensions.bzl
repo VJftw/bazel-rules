@@ -137,7 +137,7 @@ def _opa_ext_impl(module_ctx):
 
     # An explicit sha256 always wins, per platform. Otherwise, fall back to
     # the generated mirror in private/versions.bzl (see
-    # scripts/mirror_opa_versions.py) - but only for the default (GitHub
+    # the bazel-rules repo's .github/scripts/mirrors/opa.nu) - but only for the default (GitHub
     # release) URL: that mirror's checksums are for OPA's own official
     # binaries specifically, so they'd be meaningless (and wrong) for a
     # version fetched from a `url_template` override.
@@ -173,7 +173,7 @@ _version_tag = tag_class(
     attrs = {
         "version": attr.string(mandatory = True, doc = "OPA version, e.g. '1.20.2' (without the leading 'v')."),
         "sha256": attr.string_dict(
-            doc = "Map of platform (e.g. 'linux_amd64') to the binary's sha256, for supply-chain integrity. Optional for any 1.x version already in private/versions.bzl (a mirror covering every 1.x release - see scripts/mirror_opa_versions.py) as long as `url_template` isn't set (that mirror is specific to OPA's own official binaries) - otherwise required.",
+            doc = "Map of platform (e.g. 'linux_amd64') to the binary's sha256, for supply-chain integrity. Optional for any 1.x version already in private/versions.bzl (a mirror covering every 1.x release - see the bazel-rules repo's .github/scripts/mirrors/opa.nu) as long as `url_template` isn't set (that mirror is specific to OPA's own official binaries) - otherwise required.",
         ),
         "url_template": attr.string(
             doc = "Override the download URL. Defaults to OPA's own GitHub release URL. Setting this disables the private/versions.bzl mirror default for `sha256` (see above), since that mirror is specific to OPA's own official binaries.",

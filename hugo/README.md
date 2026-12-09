@@ -237,14 +237,14 @@ different `variant`, or a platform Hugo hasn't published yet.
 Regenerate it with:
 
 ```console
-$ cd hugo && bazel run //scripts:mirror_hugo_versions
+$ cd .github && bazel run //scripts:mirror -- hugo
 ```
 
 Plain HTTPS-fetched from Hugo's own combined `checksums.txt` release asset,
 not signature-verified - like `rules_k8s`'s kustomize mirror and unlike
 `rules_terraform`'s/Helm's (both GPG-verified), Hugo doesn't publish a
-signature alongside its checksums. See `scripts/mirror_hugo_versions.nu`'s
-own header comment for more.
+signature alongside its checksums. See `.github/scripts/mirrors/hugo.nu`
+in the bazel-rules repo for more.
 
 ## Layout
 
@@ -275,8 +275,6 @@ own header comment for more.
   - `private/versions.bzl` - generated `HUGO_VERSIONS` checksum mirror, see
     Checksum mirror above. Not loaded by `defs.bzl`/consumers directly -
     only `extensions.bzl` reads it.
-- `scripts/mirror_hugo_versions.nu` (+ its `BUILD.bazel`, a `nu_binary`) -
-  regenerates `private/versions.bzl`; see Checksum mirror above.
 - `examples/` - `site/` (a minimal Hugo site - `hugo.toml`, one post under
   `content/posts/`, and a `layouts/` covering home/list/single templates -
   wired up as a single `hugo_site(name = "public", ...)`, giving `public`

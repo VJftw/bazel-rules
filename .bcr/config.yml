@@ -7,5 +7,6 @@ moduleRoots:
   - plantuml
   - k8s
   - opa
+  - d2
   - hugo
   - nushell

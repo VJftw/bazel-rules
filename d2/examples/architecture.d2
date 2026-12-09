@@ -1,0 +1,10 @@
+...@shared/classes
+
+direction: right
+
+web: Web {class: service}
+api: API {class: service}
+db: Database {class: store}
+
+web -> api: HTTPS
+api -> db: SQL

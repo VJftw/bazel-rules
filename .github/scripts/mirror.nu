@@ -15,6 +15,7 @@
 # share is mirrors/common.nu - see it for how to add another.
 
 use scripts/mirrors/common.nu
+use scripts/mirrors/d2.nu
 use scripts/mirrors/helm.nu
 use scripts/mirrors/hugo.nu
 use scripts/mirrors/kubectl.nu
@@ -27,6 +28,7 @@ use scripts/mirrors/terraform.nu
 # Every mirror, by the name it's run as.
 def tools []: nothing -> record {
     {
+        d2: (d2 mirror)
         helm: (helm mirror)
         hugo: (hugo mirror)
         kubectl: (kubectl mirror)

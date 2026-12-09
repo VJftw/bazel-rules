@@ -16,6 +16,9 @@ load("@rules_plantuml//:defs.bzl", "plantuml_diagram")
     d2_diagram(
         name = src.removesuffix(".d2"),
         src = src,
+        # The diagrams' own `d2-config` asks for TALA (built into D2), but
+        # --layout - which d2_diagram always passes - overrides it.
+        layout = "tala",
     )
     for src in glob(["*.d2"])
 ]

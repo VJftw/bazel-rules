@@ -1,0 +1,128 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+    animate-interval: 1500ms
+    animate-duration: 1000ms
+    pad: 32
+  }
+}
+
+direction: right
+
+client: Web Checkout
+
+core: Payments Core {
+  direction: right
+  api: Checkout API
+  ledger: ledger_entries {
+    shape: sql-table
+    id: uuid {constraint: primary-key}
+    amount: numeric
+    status: text
+    created_at: timestamp
+  }
+  outbox: Outbox Queue {
+    shape: queue
+  }
+  api -> ledger: SQL
+  ledger -> api: ack {
+    style.stroke-dash: 3
+  }
+  ledger -> outbox: CDC
+}
+
+downstream: Settlement & Notifications {
+  direction: down
+  capture: Card Capture
+  receipts: Receipt Worker
+  webhooks: Merchant Webhook
+}
+
+client <-> core.api: HTTPS {
+  source-arrowhead: {
+    label: pay_941
+  }
+}
+core.outbox -> downstream.capture: settle
+core.outbox -> downstream.receipts: notify
+core.outbox -> downstream.webhooks: notify
+
+steps: {
+  receive: {
+    (client <-> core.api)[0]: {
+      source-arrowhead.label: ""
+      target-arrowhead: {
+        label: pay_941
+      }
+    }
+  }
+
+  commit: {
+    (client <-> core.api)[0].target-arrowhead.label: ""
+    (core.api -> core.ledger)[0].target-arrowhead: {
+      label: tx_941
+      style: {
+        fill: "#D97706"
+        font-color: "#FFFFFF"
+        bold: true
+      }
+    }
+  }
+
+  cdc_and_ack: {
+    (core.api -> core.ledger)[0].target-arrowhead.label: ""
+    (core.ledger -> core.outbox)[0].target-arrowhead: {
+      label: evt_941
+      style: {
+        fill: "#7C3AED"
+        font-color: "#FFFFFF"
+        bold: true
+      }
+    }
+    (core.ledger -> core.api)[0].target-arrowhead: {
+      label: committed
+      style: {
+        fill: "#059669"
+        font-color: "#FFFFFF"
+        bold: true
+      }
+    }
+  }
+
+  fanout_and_reply: {
+    (core.ledger -> core.outbox)[0].target-arrowhead.label: ""
+    (core.ledger -> core.api)[0].target-arrowhead.label: ""
+    (core.outbox -> downstream.capture)[0].target-arrowhead: {
+      label: evt_941
+      style: {
+        fill: "#7C3AED"
+        font-color: "#FFFFFF"
+        bold: true
+      }
+    }
+    (core.outbox -> downstream.receipts)[0].target-arrowhead: {
+      label: evt_941
+      style: {
+        fill: "#7C3AED"
+        font-color: "#FFFFFF"
+        bold: true
+      }
+    }
+    (core.outbox -> downstream.webhooks)[0].target-arrowhead: {
+      label: evt_941
+      style: {
+        fill: "#7C3AED"
+        font-color: "#FFFFFF"
+        bold: true
+      }
+    }
+    (client <-> core.api)[0].source-arrowhead: {
+      label: "200 OK"
+      style: {
+        fill: "#059669"
+        font-color: "#FFFFFF"
+        bold: true
+      }
+    }
+  }
+}

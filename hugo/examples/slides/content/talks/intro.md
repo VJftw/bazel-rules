@@ -23,8 +23,9 @@ Every diagram is a build target, so a broken diagram fails the build.
 
 ---
 
-## Publishing
+## A payment, step by step
 
-![Publishing](/diagrams/publish.svg)
+![A payment, step by step](/diagrams/payments.svg)
 
-D2 diagrams work the same way, and can sit alongside PlantUML ones.
+D2 diagrams work the same way, and can sit alongside PlantUML ones - this one
+animates through its steps.

@@ -35,6 +35,7 @@ export def mirror []: nothing -> record {
         name: "OPA"
         file: [opa private versions.bzl]
         variable: OPA_VERSIONS
+        pins: (common extension-pins opa opa.version)
         description: {|ctx| [
             $"A mirror of OPA ($MAJOR).x release checksums, fetched plain-HTTPS from OPA's"
             "own GitHub release `.sha256` files (not signature-verified - OPA doesn't"

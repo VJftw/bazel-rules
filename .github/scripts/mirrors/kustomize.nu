@@ -30,6 +30,7 @@ export def mirror []: nothing -> record {
         name: "kustomize"
         file: [k8s private kustomize_versions.bzl]
         variable: KUSTOMIZE_VERSIONS
+        pins: (common extension-pins k8s k8s.kustomize)
         description: {|ctx| [
             $"A mirror of kustomize ($MAJOR).x release checksums, fetched from"
             "kustomize's own GitHub release `checksums.txt` (plain HTTPS, not"

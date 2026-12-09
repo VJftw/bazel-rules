@@ -11,8 +11,9 @@ local_path_override(
 
 plantuml = use_extension("@rules_plantuml//:extensions.bzl", "plantuml")
 
-# No `sha256` needed - 8059 is already covered by the generated checksum
-# mirror (private/versions.bzl) - see Checksum mirror in the README.
+# No `sha256` needed - the requested version is already covered by the
+# generated checksum mirror (private/versions.bzl) - see Checksum mirror in the
+# README. Kept at the newest version mirrored by the nightly workflow.
 plantuml.version(version = "8059")
 use_repo(plantuml, "plantuml")
 

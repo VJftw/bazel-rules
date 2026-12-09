@@ -63,6 +63,7 @@ export def mirror []: nothing -> record {
         name: "Helm"
         file: [k8s private helm_versions.bzl]
         variable: HELM_VERSIONS
+        pins: (common extension-pins k8s k8s.helm)
         description: {|ctx| [
             $"A GPG-verified mirror of Helm ($MAJOR).x release checksums, fetched from"
             "get.helm.sh (the plain `<archive>.sha256`) and verified against the"

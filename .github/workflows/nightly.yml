@@ -3,8 +3,9 @@ name: Nightly
 # Refreshes every module's checksum mirrors (the generated `*versions.bzl`
 # files - see .github/scripts/mirror.nu and each module's README's Checksum
 # mirror section), so newly released tool versions work without an explicit
-# `sha256` - and moves rules_nushell's default Nushell version to the newest
-# one mirrored.
+# `sha256` - and moves every version pinned to the newest one mirrored (each
+# module's examples and README quickstart, and rules_nushell's default
+# Nushell version), listing what moved in the pull request's description.
 #
 # Every module's mirrors are refreshed in parallel (one `update` job each),
 # then all of their changes go into a single pull request, `chore: update
@@ -76,6 +77,9 @@ jobs:
           # the runner's IP.
           GITHUB_TOKEN: ${{ github.token }}
           MIRRORS: ${{ matrix.mirrors }}
+          # What each mirror changed (versions newly mirrored, version pins
+          # moved), for the pull request's description.
+          MIRROR_SUMMARY: ${{ runner.temp }}/${{ matrix.module }}.summary.md
         # MIRRORS is deliberately unquoted - one argument per mirror.
         run: bazel run --noshow_progress //scripts:mirror -- $MIRRORS
 
@@ -100,7 +104,9 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         with:
           name: mirrors-${{ matrix.module }}
-          path: ${{ runner.temp }}/${{ matrix.module }}.patch
+          path: |
+            ${{ runner.temp }}/${{ matrix.module }}.patch
+            ${{ runner.temp }}/${{ matrix.module }}.summary.md
           retention-days: 1
 
   pull-request:
@@ -150,6 +156,11 @@ jobs:
           fi
           echo "title=${TITLE}" >>"$GITHUB_OUTPUT"
           {
+            echo "changes<<EOF"
+            cat "$PATCHES"/*.summary.md 2>/dev/null || true
+            echo "EOF"
+          } >>"$GITHUB_OUTPUT"
+          {
             echo "modules<<EOF"
             echo "$modules"
             echo "EOF"
@@ -177,14 +188,15 @@ jobs:
           commit-message: ${{ steps.bump.outputs.title }}
           body: |
             Newly published tool versions, from the checksum mirrors
-            (`cd .github && bazel run //scripts:mirror`) - with
-            rules_nushell's default Nushell version moving to the newest -
-            for:
+            (`cd .github && bazel run //scripts:mirror`), with every version pinned to
+            the newest one moved to it:
 
-            ${{ steps.bump.outputs.modules }}
+            ${{ steps.bump.outputs.changes }}
 
             with the patch version bump and `registry/` entry this title
-            implies for each.
+            implies for each changed module:
+
+            ${{ steps.bump.outputs.modules }}
 
             Opened by the [Nightly workflow](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) - the next run updates this pull request.
           labels: dependencies

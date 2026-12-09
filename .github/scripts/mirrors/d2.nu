@@ -54,6 +54,7 @@ export def mirror []: nothing -> record {
         name: "D2"
         file: [d2 private versions.bzl]
         variable: D2_VERSIONS
+        pins: (common extension-pins d2 d2.version)
         description: {|ctx| [
             "A mirror of D2 release checksums, fetched plain-HTTPS from D2's own combined"
             $"SHA256SUMS release asset \(published since ($MIN_VERSION | str join '.')) - not signature-verified,"

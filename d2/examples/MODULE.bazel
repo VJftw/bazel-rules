@@ -21,8 +21,9 @@ local_path_override(
 
 d2 = use_extension("@rules_d2//:extensions.bzl", "d2")
 
-# No `sha256` needed - 0.11.0 is already covered by the generated checksum
-# mirror (private/versions.bzl) - see Checksum mirror in the README.
+# No `sha256` needed - the requested version is already covered by the
+# generated checksum mirror (private/versions.bzl) - see Checksum mirror in the
+# README. Kept at the newest version mirrored by the nightly workflow.
 d2.version(version = "0.11.0")
 use_repo(d2, "d2")
 

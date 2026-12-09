@@ -39,6 +39,7 @@ export def mirror []: nothing -> record {
         name: "Hugo"
         file: [hugo private versions.bzl]
         variable: HUGO_VERSIONS
+        pins: (common extension-pins hugo hugo.version)
         description: {|ctx| [
             "A mirror of the \"extended\" Hugo release variant's checksums, fetched"
             "from Hugo's own combined `checksums.txt` release asset (plain HTTPS, not"

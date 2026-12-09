@@ -17,6 +17,10 @@ export def mirror []: nothing -> record {
         name: "PlantUML"
         file: [plantuml private versions.bzl]
         variable: PLANTUML_VERSIONS
+        pins: (common extension-pins plantuml plantuml.version)
+        # Only PlantUML's current 1.x.y versioning - not its old single-number
+        # versions (e.g. 8059), which would otherwise sort above them.
+        newest: {|versions| common newest-version ($versions | where {|v| $v starts-with "1." }) }
         description: {|ctx| [
             "A mirror of PlantUML release checksums - Maven Central publishes no"
             "checksum/signature file for this artifact at all, so this was computed by"

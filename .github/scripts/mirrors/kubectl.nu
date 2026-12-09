@@ -94,6 +94,7 @@ export def mirror []: nothing -> record {
         name: "kubectl"
         file: [k8s private kubectl_versions.bzl]
         variable: KUBECTL_VERSIONS
+        pins: (common extension-pins k8s k8s.kubectl)
         description: {|ctx| [
             $"A mirror of kubectl ($MAJOR).x release checksums, used by extensions.bzl as"
             "the default `sha256` for a `k8s.kubectl(...)` tag that doesn't supply one"

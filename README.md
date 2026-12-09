@@ -190,7 +190,7 @@ $ cd .github && bazel run //scripts:mirror
 $ cd .github && bazel run //scripts:mirror -- terraform helm
 ```
 
-Each refresh also moves a module's default version of the tool to the newest one mirrored - currently only rules_nushell has one (the Nushell version it requests unless the root module requests one); every other module's users choose their version.
+Each refresh also moves the versions each module's examples and README request to the newest one mirrored, so they always show the latest release - as does rules_nushell's own default (the Nushell version it requests unless the root module requests one; every other module's users always choose their version). Terraform's examples are the exception: they request several specific versions on purpose.
 
 It's incremental - only releases published since the last refresh are looked up - and `.github/workflows/nightly.yml` runs it every night, opening (or updating) a single `chore: update version mirrors` pull request with any new versions, including each changed module's version bump and registry entry. See that workflow's own comments for the GitHub App it can open it as, so CI runs on it.
 
@@ -202,7 +202,7 @@ $ cd .github && bazel run //scripts:mirror -- --all terraform
 
 ### Adding a mirror
 
-Each tool's mirror is a module in `.github/scripts/mirrors/` exporting `mirror []`, which returns a record of what's specific to that tool: its name, generated file and variable, the docstring describing it, how to list its versions and how to get one version's verified checksums - plus, optionally, a setup step such as importing signing keys, and where its module's default version is set. The driver they share - `mirrors/common.nu` - does the rest, and documents that record in full. Add the module to the `tools` record in `mirror.nu`, and the tool to its module's entry in `nightly.yml`'s matrix.
+Each tool's mirror is a module in `.github/scripts/mirrors/` exporting `mirror []`, which returns a record of what's specific to that tool: its name, generated file and variable, the docstring describing it, how to list its versions and how to get one version's verified checksums - plus, optionally, a setup step such as importing signing keys, and where versions of it are pinned to the newest (`pins` - see `extension-pins`). The driver they share - `mirrors/common.nu` - does the rest, and documents that record in full. Add the module to the `tools` record in `mirror.nu`, and the tool to its module's entry in `nightly.yml`'s matrix.
 
 ## Publishing to BCR
 

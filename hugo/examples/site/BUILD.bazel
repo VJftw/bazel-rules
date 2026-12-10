@@ -1,6 +1,6 @@
 load("@rules_hugo//:defs.bzl", "hugo_site")
 
-# `bazel run //site:public_hugo -- server` for local preview.
+# `bazel run //site:public_hugo -- server` for a live-reloading local preview.
 hugo_site(
     name = "public",
     srcs = glob([

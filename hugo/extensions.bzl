@@ -6,7 +6,7 @@ platform, but the actual archive is only downloaded for whichever platform
 Bazel's toolchain resolution actually selects for a given target's exec
 platform. Only one version (and one release "variant" - see `_hugo_tag`
 below) can be active in a given build, the same as rules_opa/rules_plantuml -
-`hugo_build`/`hugo_binary` don't pin a version per target, so the extra
+`hugo_build`/`hugo_preview` don't pin a version per target, so the extra
 config-setting/transition machinery rules_terraform needs isn't justified
 here.
 

@@ -37,7 +37,10 @@
     "https://bcr.bazel.build/modules/bazel_features/1.4.1/MODULE.bazel": "e45b6bb2350aff3e442ae1111c555e27eac1d915e77775f6fdc4b351b758b5d7",
     "https://bcr.bazel.build/modules/bazel_features/1.42.1/MODULE.bazel": "275a59b5406ff18c01739860aa70ad7ccb3cfb474579411decca11c93b951080",
     "https://bcr.bazel.build/modules/bazel_features/1.42.1/source.json": "fcd4396b2df85f64f2b3bb436ad870793ecf39180f1d796f913cc9276d355309",
+    "https://bcr.bazel.build/modules/bazel_features/1.9.0/MODULE.bazel": "885151d58d90d8d9c811eb75e3288c11f850e1d6b481a8c9f766adee4712358b",
     "https://bcr.bazel.build/modules/bazel_features/1.9.1/MODULE.bazel": "8f679097876a9b609ad1f60249c49d68bfab783dd9be012faf9d82547b14815a",
+    "https://bcr.bazel.build/modules/bazel_lib/3.7.2/MODULE.bazel": "cbc920fff00a55b2fd663d40850560a6fb17fd5ef3a9f3d6cbf0d32908dd8a40",
+    "https://bcr.bazel.build/modules/bazel_lib/3.7.2/source.json": "7a9c2b06a113c4962d329bb68befdb90d0447788a19aabaa32b476a0458e7d28",
     "https://bcr.bazel.build/modules/bazel_skylib/1.0.3/MODULE.bazel": "bcb0fd896384802d1ad283b4e4eb4d718eebd8cb820b0a2c3a347fb971afd9d8",
     "https://bcr.bazel.build/modules/bazel_skylib/1.1.1/MODULE.bazel": "1add3e7d93ff2e6998f9e118022c84d163917d912f5afafb3058e3d2f1545b5e",
     "https://bcr.bazel.build/modules/bazel_skylib/1.2.0/MODULE.bazel": "44fe84260e454ed94ad326352a698422dbe372b21a1ac9f3eab76eb531223686",
@@ -165,6 +168,7 @@
     "https://bcr.bazel.build/modules/rules_python/1.7.0/source.json": "028a084b65dcf8f4dc4f82f8778dbe65df133f234b316828a82e060d81bdce32",
     "https://bcr.bazel.build/modules/rules_shell/0.2.0/MODULE.bazel": "fda8a652ab3c7d8fee214de05e7a9916d8b28082234e8d2c0094505c5268ed3c",
     "https://bcr.bazel.build/modules/rules_shell/0.3.0/MODULE.bazel": "de4402cd12f4cc8fda2354fce179fdb068c0b9ca1ec2d2b17b3e21b24c1a937b",
+    "https://bcr.bazel.build/modules/rules_shell/0.4.1/MODULE.bazel": "00e501db01bbf4e3e1dd1595959092c2fadf2087b2852d3f553b5370f5633592",
     "https://bcr.bazel.build/modules/rules_shell/0.6.1/MODULE.bazel": "72e76b0eea4e81611ef5452aa82b3da34caca0c8b7b5c0c9584338aa93bae26b",
     "https://bcr.bazel.build/modules/rules_shell/0.6.1/source.json": "20ec05cd5e592055e214b2da8ccb283c7f2a421ea0dc2acbf1aa792e11c03d0c",
     "https://bcr.bazel.build/modules/rules_swift/1.16.0/MODULE.bazel": "4a09f199545a60d09895e8281362b1ff3bb08bbde69c6fc87aff5b92fcc916ca",
@@ -210,29 +214,139 @@
         }
       }
     },
+    "@@rules_d2+//:extensions.bzl%d2": {
+      "general": {
+        "bzlTransitiveDigest": "n1V60k/M5DCyPdAHG6TyIjJlgkJD9ytWmE54Pu2/xKA=",
+        "usagesDigest": "NC8tnJlixYvbTa0AdbvZQKkUKF7X2yn0YxzU6Z/3fK0=",
+        "recordedInputs": [],
+        "generatedRepoSpecs": {
+          "d2": {
+            "repoRuleId": "@@rules_d2+//:extensions.bzl%_d2_repo",
+            "attributes": {
+              "version": "0.11.0"
+            }
+          },
+          "d2_platform_linux_amd64": {
+            "repoRuleId": "@@rules_d2+//:extensions.bzl%_d2_platform_repo",
+            "attributes": {
+              "platform": "linux_amd64",
+              "version": "0.11.0",
+              "sha256": {
+                "linux_amd64": "ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460",
+                "linux_arm64": "8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e",
+                "darwin_amd64": "bc9c3629aa76873f99049e6e2b82302856b2f99f44db8ddeaec3bb4a11d9994b",
+                "darwin_arm64": "d36b9d028b62578224aae55c102a1919ef9dc77fb404723e488456aebafa676b",
+                "windows_amd64": "a6a0c400a561bd10d4cecea772a3f61b301314ff5b22714de36a1073e50a2440",
+                "windows_arm64": "48f9d0223d96d818316d22219870cccf2db93cd68e488103b29142ac89319b2d"
+              },
+              "url_template": ""
+            }
+          },
+          "d2_platform_linux_arm64": {
+            "repoRuleId": "@@rules_d2+//:extensions.bzl%_d2_platform_repo",
+            "attributes": {
+              "platform": "linux_arm64",
+              "version": "0.11.0",
+              "sha256": {
+                "linux_amd64": "ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460",
+                "linux_arm64": "8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e",
+                "darwin_amd64": "bc9c3629aa76873f99049e6e2b82302856b2f99f44db8ddeaec3bb4a11d9994b",
+                "darwin_arm64": "d36b9d028b62578224aae55c102a1919ef9dc77fb404723e488456aebafa676b",
+                "windows_amd64": "a6a0c400a561bd10d4cecea772a3f61b301314ff5b22714de36a1073e50a2440",
+                "windows_arm64": "48f9d0223d96d818316d22219870cccf2db93cd68e488103b29142ac89319b2d"
+              },
+              "url_template": ""
+            }
+          },
+          "d2_platform_darwin_amd64": {
+            "repoRuleId": "@@rules_d2+//:extensions.bzl%_d2_platform_repo",
+            "attributes": {
+              "platform": "darwin_amd64",
+              "version": "0.11.0",
+              "sha256": {
+                "linux_amd64": "ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460",
+                "linux_arm64": "8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e",
+                "darwin_amd64": "bc9c3629aa76873f99049e6e2b82302856b2f99f44db8ddeaec3bb4a11d9994b",
+                "darwin_arm64": "d36b9d028b62578224aae55c102a1919ef9dc77fb404723e488456aebafa676b",
+                "windows_amd64": "a6a0c400a561bd10d4cecea772a3f61b301314ff5b22714de36a1073e50a2440",
+                "windows_arm64": "48f9d0223d96d818316d22219870cccf2db93cd68e488103b29142ac89319b2d"
+              },
+              "url_template": ""
+            }
+          },
+          "d2_platform_darwin_arm64": {
+            "repoRuleId": "@@rules_d2+//:extensions.bzl%_d2_platform_repo",
+            "attributes": {
+              "platform": "darwin_arm64",
+              "version": "0.11.0",
+              "sha256": {
+                "linux_amd64": "ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460",
+                "linux_arm64": "8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e",
+                "darwin_amd64": "bc9c3629aa76873f99049e6e2b82302856b2f99f44db8ddeaec3bb4a11d9994b",
+                "darwin_arm64": "d36b9d028b62578224aae55c102a1919ef9dc77fb404723e488456aebafa676b",
+                "windows_amd64": "a6a0c400a561bd10d4cecea772a3f61b301314ff5b22714de36a1073e50a2440",
+                "windows_arm64": "48f9d0223d96d818316d22219870cccf2db93cd68e488103b29142ac89319b2d"
+              },
+              "url_template": ""
+            }
+          },
+          "d2_platform_windows_amd64": {
+            "repoRuleId": "@@rules_d2+//:extensions.bzl%_d2_platform_repo",
+            "attributes": {
+              "platform": "windows_amd64",
+              "version": "0.11.0",
+              "sha256": {
+                "linux_amd64": "ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460",
+                "linux_arm64": "8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e",
+                "darwin_amd64": "bc9c3629aa76873f99049e6e2b82302856b2f99f44db8ddeaec3bb4a11d9994b",
+                "darwin_arm64": "d36b9d028b62578224aae55c102a1919ef9dc77fb404723e488456aebafa676b",
+                "windows_amd64": "a6a0c400a561bd10d4cecea772a3f61b301314ff5b22714de36a1073e50a2440",
+                "windows_arm64": "48f9d0223d96d818316d22219870cccf2db93cd68e488103b29142ac89319b2d"
+              },
+              "url_template": ""
+            }
+          },
+          "d2_platform_windows_arm64": {
+            "repoRuleId": "@@rules_d2+//:extensions.bzl%_d2_platform_repo",
+            "attributes": {
+              "platform": "windows_arm64",
+              "version": "0.11.0",
+              "sha256": {
+                "linux_amd64": "ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460",
+                "linux_arm64": "8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e",
+                "darwin_amd64": "bc9c3629aa76873f99049e6e2b82302856b2f99f44db8ddeaec3bb4a11d9994b",
+                "darwin_arm64": "d36b9d028b62578224aae55c102a1919ef9dc77fb404723e488456aebafa676b",
+                "windows_amd64": "a6a0c400a561bd10d4cecea772a3f61b301314ff5b22714de36a1073e50a2440",
+                "windows_arm64": "48f9d0223d96d818316d22219870cccf2db93cd68e488103b29142ac89319b2d"
+              },
+              "url_template": ""
+            }
+          }
+        }
+      }
+    },
     "@@rules_hugo+//:extensions.bzl%hugo": {
       "general": {
-        "bzlTransitiveDigest": "H74hvUGpRhbbV1Nij9TLQtKYpMptbsrVzDYwxYLMVEU=",
-        "usagesDigest": "QbDLMLNl3sMv/klppTI9XAp0bsM5Zgj5e4UvXUxqq4I=",
+        "bzlTransitiveDigest": "N+2j2UMNdfn06pn4aJbx+rp9yU4KzEJ92ynBFAmvQ2M=",
+        "usagesDigest": "xPQlsoq+2IWQQzXjPGcoz+qy8BiMY3/tGqmReTh2Jes=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "hugo": {
             "repoRuleId": "@@rules_hugo+//:extensions.bzl%_hugo_repo",
             "attributes": {
-              "version": "0.166.0"
+              "version": "0.172.0"
             }
           },
           "hugo_platform_linux_amd64": {
             "repoRuleId": "@@rules_hugo+//:extensions.bzl%_hugo_platform_repo",
             "attributes": {
               "platform": "linux_amd64",
-              "version": "0.166.0",
+              "version": "0.172.0",
               "variant": "extended",
               "sha256": {
-                "linux_amd64": "0e39b901e3f919f1daae05c8ff64f0c14c8a348ef46886d63f8e6d1bb2653885",
-                "linux_arm64": "4b282afd8181e5ed182f50f293fc24dd6c42bfa569e555d53bfbc5ee6a1b2982",
-                "windows_amd64": "51e4512ff343e7a2b9d879028a92177d090031c71e7a6a2a3d7cba8536202e80",
-                "darwin_universal": "5ac468a54ccd99bd3bfcdacadec25f6fcd6c0606dccfa86bb761d400d3f0a680"
+                "windows_amd64": "60f32e9d837b3c606e52900f86ecdecae074f7c8e4a391eccd3b700b8f630155",
+                "linux_amd64": "6c945801f805c730c37dfc6ab98a06f98bd75f105bb5f9d8ce8ad4c1b7f15034",
+                "linux_arm64": "df53a369510ea651555eb07f3146783015839ef5135b03ab8dff0f1a6d4285bf"
               },
               "url_template": ""
             }
@@ -241,13 +355,12 @@
             "repoRuleId": "@@rules_hugo+//:extensions.bzl%_hugo_platform_repo",
             "attributes": {
               "platform": "linux_arm64",
-              "version": "0.166.0",
+              "version": "0.172.0",
               "variant": "extended",
               "sha256": {
-                "linux_amd64": "0e39b901e3f919f1daae05c8ff64f0c14c8a348ef46886d63f8e6d1bb2653885",
-                "linux_arm64": "4b282afd8181e5ed182f50f293fc24dd6c42bfa569e555d53bfbc5ee6a1b2982",
-                "windows_amd64": "51e4512ff343e7a2b9d879028a92177d090031c71e7a6a2a3d7cba8536202e80",
-                "darwin_universal": "5ac468a54ccd99bd3bfcdacadec25f6fcd6c0606dccfa86bb761d400d3f0a680"
+                "windows_amd64": "60f32e9d837b3c606e52900f86ecdecae074f7c8e4a391eccd3b700b8f630155",
+                "linux_amd64": "6c945801f805c730c37dfc6ab98a06f98bd75f105bb5f9d8ce8ad4c1b7f15034",
+                "linux_arm64": "df53a369510ea651555eb07f3146783015839ef5135b03ab8dff0f1a6d4285bf"
               },
               "url_template": ""
             }
@@ -256,13 +369,12 @@
             "repoRuleId": "@@rules_hugo+//:extensions.bzl%_hugo_platform_repo",
             "attributes": {
               "platform": "darwin_universal",
-              "version": "0.166.0",
+              "version": "0.172.0",
               "variant": "extended",
               "sha256": {
-                "linux_amd64": "0e39b901e3f919f1daae05c8ff64f0c14c8a348ef46886d63f8e6d1bb2653885",
-                "linux_arm64": "4b282afd8181e5ed182f50f293fc24dd6c42bfa569e555d53bfbc5ee6a1b2982",
-                "windows_amd64": "51e4512ff343e7a2b9d879028a92177d090031c71e7a6a2a3d7cba8536202e80",
-                "darwin_universal": "5ac468a54ccd99bd3bfcdacadec25f6fcd6c0606dccfa86bb761d400d3f0a680"
+                "windows_amd64": "60f32e9d837b3c606e52900f86ecdecae074f7c8e4a391eccd3b700b8f630155",
+                "linux_amd64": "6c945801f805c730c37dfc6ab98a06f98bd75f105bb5f9d8ce8ad4c1b7f15034",
+                "linux_arm64": "df53a369510ea651555eb07f3146783015839ef5135b03ab8dff0f1a6d4285bf"
               },
               "url_template": ""
             }
@@ -271,13 +383,12 @@
             "repoRuleId": "@@rules_hugo+//:extensions.bzl%_hugo_platform_repo",
             "attributes": {
               "platform": "windows_amd64",
-              "version": "0.166.0",
+              "version": "0.172.0",
               "variant": "extended",
               "sha256": {
-                "linux_amd64": "0e39b901e3f919f1daae05c8ff64f0c14c8a348ef46886d63f8e6d1bb2653885",
-                "linux_arm64": "4b282afd8181e5ed182f50f293fc24dd6c42bfa569e555d53bfbc5ee6a1b2982",
-                "windows_amd64": "51e4512ff343e7a2b9d879028a92177d090031c71e7a6a2a3d7cba8536202e80",
-                "darwin_universal": "5ac468a54ccd99bd3bfcdacadec25f6fcd6c0606dccfa86bb761d400d3f0a680"
+                "windows_amd64": "60f32e9d837b3c606e52900f86ecdecae074f7c8e4a391eccd3b700b8f630155",
+                "linux_amd64": "6c945801f805c730c37dfc6ab98a06f98bd75f105bb5f9d8ce8ad4c1b7f15034",
+                "linux_arm64": "df53a369510ea651555eb07f3146783015839ef5135b03ab8dff0f1a6d4285bf"
               },
               "url_template": ""
             }
@@ -286,13 +397,12 @@
             "repoRuleId": "@@rules_hugo+//:extensions.bzl%_hugo_platform_repo",
             "attributes": {
               "platform": "windows_arm64",
-              "version": "0.166.0",
+              "version": "0.172.0",
               "variant": "extended",
               "sha256": {
-                "linux_amd64": "0e39b901e3f919f1daae05c8ff64f0c14c8a348ef46886d63f8e6d1bb2653885",
-                "linux_arm64": "4b282afd8181e5ed182f50f293fc24dd6c42bfa569e555d53bfbc5ee6a1b2982",
-                "windows_amd64": "51e4512ff343e7a2b9d879028a92177d090031c71e7a6a2a3d7cba8536202e80",
-                "darwin_universal": "5ac468a54ccd99bd3bfcdacadec25f6fcd6c0606dccfa86bb761d400d3f0a680"
+                "windows_amd64": "60f32e9d837b3c606e52900f86ecdecae074f7c8e4a391eccd3b700b8f630155",
+                "linux_amd64": "6c945801f805c730c37dfc6ab98a06f98bd75f105bb5f9d8ce8ad4c1b7f15034",
+                "linux_arm64": "df53a369510ea651555eb07f3146783015839ef5135b03ab8dff0f1a6d4285bf"
               },
               "url_template": ""
             }
@@ -360,27 +470,27 @@
     "@@rules_nushell+//:extensions.bzl%nushell": {
       "general": {
         "bzlTransitiveDigest": "DPhxWNIqpc3x0N1wIft4eRmkf3Hj0LLEvL60Enz3wT4=",
-        "usagesDigest": "d6E680WX4WrG2MFCv+31wyeRkkj9ergcmqID/UOPnS0=",
+        "usagesDigest": "B44WJjVOJd3+ZcM4O8DfdBgcrYYd4DYE816mITc2/QM=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "nushell": {
             "repoRuleId": "@@rules_nushell+//:extensions.bzl%_nushell_repo",
             "attributes": {
-              "version": "0.116.0"
+              "version": "0.117.0"
             }
           },
           "nushell_platform_linux_amd64": {
             "repoRuleId": "@@rules_nushell+//:extensions.bzl%_nushell_platform_repo",
             "attributes": {
               "platform": "linux_amd64",
-              "version": "0.116.0",
+              "version": "0.117.0",
               "sha256": {
-                "linux_amd64": "7b91aeef575080f4b90405ba4512f4ccd0c21a6fbcd99f18bde3272c75213f00",
-                "linux_arm64": "bc3503d0588caa7c2835d61337825152141c748c126817739cb86519c593416e",
-                "darwin_amd64": "c03c8cc16e7a1d616d0dd5992b114ae28d84b622e00b43905118147cc0bccdaf",
-                "darwin_arm64": "8d3169054b0e8f04b60b38ac1673acf61cbf66c6d8073ebc732d5bc108b3add6",
-                "windows_amd64": "745b165d847e34b5dea80c2cfc867383c02b907d288a59a44b25e39bcac14015",
-                "windows_arm64": "8839e2d878a6c11b15bc8a0be75797a02859e2052dc645f88b3c6fe6dfa0d03b"
+                "linux_amd64": "2b808786d44af41170a29f8b9a15b5113bb6ea5dda9221098eca932f8a149924",
+                "linux_arm64": "19966b94ae19f52e2cf0402cb99844ddfa06e2361cf6c77b1b2e29abd17e9188",
+                "darwin_amd64": "f44a99227d1fd19d7da9b4a60adbe32bf45700dc25f1a3cb08e4979dee0c1b2f",
+                "darwin_arm64": "1d0e642ef3bff22113a82749a0fa24a0126f4fea0db46a5909e56e94a4b57527",
+                "windows_amd64": "8a135f25d3f22f1542107eb117e94628af35ce65402cbc098bfb26914227d3b2",
+                "windows_arm64": "68f4188b0ddb883ec17d9265909e18c4cc551bbd6b61c82fa6c5c641afc3198f"
               },
               "url_template": ""
             }
@@ -389,14 +499,14 @@
             "repoRuleId": "@@rules_nushell+//:extensions.bzl%_nushell_platform_repo",
             "attributes": {
               "platform": "linux_arm64",
-              "version": "0.116.0",
+              "version": "0.117.0",
               "sha256": {
-                "linux_amd64": "7b91aeef575080f4b90405ba4512f4ccd0c21a6fbcd99f18bde3272c75213f00",
-                "linux_arm64": "bc3503d0588caa7c2835d61337825152141c748c126817739cb86519c593416e",
-                "darwin_amd64": "c03c8cc16e7a1d616d0dd5992b114ae28d84b622e00b43905118147cc0bccdaf",
-                "darwin_arm64": "8d3169054b0e8f04b60b38ac1673acf61cbf66c6d8073ebc732d5bc108b3add6",
-                "windows_amd64": "745b165d847e34b5dea80c2cfc867383c02b907d288a59a44b25e39bcac14015",
-                "windows_arm64": "8839e2d878a6c11b15bc8a0be75797a02859e2052dc645f88b3c6fe6dfa0d03b"
+                "linux_amd64": "2b808786d44af41170a29f8b9a15b5113bb6ea5dda9221098eca932f8a149924",
+                "linux_arm64": "19966b94ae19f52e2cf0402cb99844ddfa06e2361cf6c77b1b2e29abd17e9188",
+                "darwin_amd64": "f44a99227d1fd19d7da9b4a60adbe32bf45700dc25f1a3cb08e4979dee0c1b2f",
+                "darwin_arm64": "1d0e642ef3bff22113a82749a0fa24a0126f4fea0db46a5909e56e94a4b57527",
+                "windows_amd64": "8a135f25d3f22f1542107eb117e94628af35ce65402cbc098bfb26914227d3b2",
+                "windows_arm64": "68f4188b0ddb883ec17d9265909e18c4cc551bbd6b61c82fa6c5c641afc3198f"
               },
               "url_template": ""
             }
@@ -405,14 +515,14 @@
             "repoRuleId": "@@rules_nushell+//:extensions.bzl%_nushell_platform_repo",
             "attributes": {
               "platform": "darwin_amd64",
-              "version": "0.116.0",
+              "version": "0.117.0",
               "sha256": {
-                "linux_amd64": "7b91aeef575080f4b90405ba4512f4ccd0c21a6fbcd99f18bde3272c75213f00",
-                "linux_arm64": "bc3503d0588caa7c2835d61337825152141c748c126817739cb86519c593416e",
-                "darwin_amd64": "c03c8cc16e7a1d616d0dd5992b114ae28d84b622e00b43905118147cc0bccdaf",
-                "darwin_arm64": "8d3169054b0e8f04b60b38ac1673acf61cbf66c6d8073ebc732d5bc108b3add6",
-                "windows_amd64": "745b165d847e34b5dea80c2cfc867383c02b907d288a59a44b25e39bcac14015",
-                "windows_arm64": "8839e2d878a6c11b15bc8a0be75797a02859e2052dc645f88b3c6fe6dfa0d03b"
+                "linux_amd64": "2b808786d44af41170a29f8b9a15b5113bb6ea5dda9221098eca932f8a149924",
+                "linux_arm64": "19966b94ae19f52e2cf0402cb99844ddfa06e2361cf6c77b1b2e29abd17e9188",
+                "darwin_amd64": "f44a99227d1fd19d7da9b4a60adbe32bf45700dc25f1a3cb08e4979dee0c1b2f",
+                "darwin_arm64": "1d0e642ef3bff22113a82749a0fa24a0126f4fea0db46a5909e56e94a4b57527",
+                "windows_amd64": "8a135f25d3f22f1542107eb117e94628af35ce65402cbc098bfb26914227d3b2",
+                "windows_arm64": "68f4188b0ddb883ec17d9265909e18c4cc551bbd6b61c82fa6c5c641afc3198f"
               },
               "url_template": ""
             }
@@ -421,14 +531,14 @@
             "repoRuleId": "@@rules_nushell+//:extensions.bzl%_nushell_platform_repo",
             "attributes": {
               "platform": "darwin_arm64",
-              "version": "0.116.0",
+              "version": "0.117.0",
               "sha256": {
-                "linux_amd64": "7b91aeef575080f4b90405ba4512f4ccd0c21a6fbcd99f18bde3272c75213f00",
-                "linux_arm64": "bc3503d0588caa7c2835d61337825152141c748c126817739cb86519c593416e",
-                "darwin_amd64": "c03c8cc16e7a1d616d0dd5992b114ae28d84b622e00b43905118147cc0bccdaf",
-                "darwin_arm64": "8d3169054b0e8f04b60b38ac1673acf61cbf66c6d8073ebc732d5bc108b3add6",
-                "windows_amd64": "745b165d847e34b5dea80c2cfc867383c02b907d288a59a44b25e39bcac14015",
-                "windows_arm64": "8839e2d878a6c11b15bc8a0be75797a02859e2052dc645f88b3c6fe6dfa0d03b"
+                "linux_amd64": "2b808786d44af41170a29f8b9a15b5113bb6ea5dda9221098eca932f8a149924",
+                "linux_arm64": "19966b94ae19f52e2cf0402cb99844ddfa06e2361cf6c77b1b2e29abd17e9188",
+                "darwin_amd64": "f44a99227d1fd19d7da9b4a60adbe32bf45700dc25f1a3cb08e4979dee0c1b2f",
+                "darwin_arm64": "1d0e642ef3bff22113a82749a0fa24a0126f4fea0db46a5909e56e94a4b57527",
+                "windows_amd64": "8a135f25d3f22f1542107eb117e94628af35ce65402cbc098bfb26914227d3b2",
+                "windows_arm64": "68f4188b0ddb883ec17d9265909e18c4cc551bbd6b61c82fa6c5c641afc3198f"
               },
               "url_template": ""
             }
@@ -437,14 +547,14 @@
             "repoRuleId": "@@rules_nushell+//:extensions.bzl%_nushell_platform_repo",
             "attributes": {
               "platform": "windows_amd64",
-              "version": "0.116.0",
+              "version": "0.117.0",
               "sha256": {
-                "linux_amd64": "7b91aeef575080f4b90405ba4512f4ccd0c21a6fbcd99f18bde3272c75213f00",
-                "linux_arm64": "bc3503d0588caa7c2835d61337825152141c748c126817739cb86519c593416e",
-                "darwin_amd64": "c03c8cc16e7a1d616d0dd5992b114ae28d84b622e00b43905118147cc0bccdaf",
-                "darwin_arm64": "8d3169054b0e8f04b60b38ac1673acf61cbf66c6d8073ebc732d5bc108b3add6",
-                "windows_amd64": "745b165d847e34b5dea80c2cfc867383c02b907d288a59a44b25e39bcac14015",
-                "windows_arm64": "8839e2d878a6c11b15bc8a0be75797a02859e2052dc645f88b3c6fe6dfa0d03b"
+                "linux_amd64": "2b808786d44af41170a29f8b9a15b5113bb6ea5dda9221098eca932f8a149924",
+                "linux_arm64": "19966b94ae19f52e2cf0402cb99844ddfa06e2361cf6c77b1b2e29abd17e9188",
+                "darwin_amd64": "f44a99227d1fd19d7da9b4a60adbe32bf45700dc25f1a3cb08e4979dee0c1b2f",
+                "darwin_arm64": "1d0e642ef3bff22113a82749a0fa24a0126f4fea0db46a5909e56e94a4b57527",
+                "windows_amd64": "8a135f25d3f22f1542107eb117e94628af35ce65402cbc098bfb26914227d3b2",
+                "windows_arm64": "68f4188b0ddb883ec17d9265909e18c4cc551bbd6b61c82fa6c5c641afc3198f"
               },
               "url_template": ""
             }
@@ -453,15 +563,32 @@
             "repoRuleId": "@@rules_nushell+//:extensions.bzl%_nushell_platform_repo",
             "attributes": {
               "platform": "windows_arm64",
-              "version": "0.116.0",
+              "version": "0.117.0",
               "sha256": {
-                "linux_amd64": "7b91aeef575080f4b90405ba4512f4ccd0c21a6fbcd99f18bde3272c75213f00",
-                "linux_arm64": "bc3503d0588caa7c2835d61337825152141c748c126817739cb86519c593416e",
-                "darwin_amd64": "c03c8cc16e7a1d616d0dd5992b114ae28d84b622e00b43905118147cc0bccdaf",
-                "darwin_arm64": "8d3169054b0e8f04b60b38ac1673acf61cbf66c6d8073ebc732d5bc108b3add6",
-                "windows_amd64": "745b165d847e34b5dea80c2cfc867383c02b907d288a59a44b25e39bcac14015",
-                "windows_arm64": "8839e2d878a6c11b15bc8a0be75797a02859e2052dc645f88b3c6fe6dfa0d03b"
+                "linux_amd64": "2b808786d44af41170a29f8b9a15b5113bb6ea5dda9221098eca932f8a149924",
+                "linux_arm64": "19966b94ae19f52e2cf0402cb99844ddfa06e2361cf6c77b1b2e29abd17e9188",
+                "darwin_amd64": "f44a99227d1fd19d7da9b4a60adbe32bf45700dc25f1a3cb08e4979dee0c1b2f",
+                "darwin_arm64": "1d0e642ef3bff22113a82749a0fa24a0126f4fea0db46a5909e56e94a4b57527",
+                "windows_amd64": "8a135f25d3f22f1542107eb117e94628af35ce65402cbc098bfb26914227d3b2",
+                "windows_arm64": "68f4188b0ddb883ec17d9265909e18c4cc551bbd6b61c82fa6c5c641afc3198f"
               },
+              "url_template": ""
+            }
+          }
+        }
+      }
+    },
+    "@@rules_plantuml+//:extensions.bzl%plantuml": {
+      "general": {
+        "bzlTransitiveDigest": "iCfO2pSbmsVkPlNVWPviqEpN5W56/USX5sG+VGm5g/s=",
+        "usagesDigest": "C3KVU/Ay+04FmgAp2+xacwwBgLFTx1f4Nang36yBLWE=",
+        "recordedInputs": [],
+        "generatedRepoSpecs": {
+          "plantuml": {
+            "repoRuleId": "@@rules_plantuml+//:extensions.bzl%_plantuml_repo",
+            "attributes": {
+              "version": "1.2026.9",
+              "sha256": "96ace11f947a04a4320a413a0a2c6bad8b87daaac1869fe51e82622d812fe13c",
               "url_template": ""
             }
           }

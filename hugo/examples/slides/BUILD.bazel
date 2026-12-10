@@ -12,8 +12,8 @@ copy_to_directory(
     root_paths = ["dist"],
 )
 
-# `cd slides && bazel run //slides:public_hugo -- server` for a local preview
-# (after `bazel build //slides:all`, for the diagrams and reveal.js).
+# `bazel run //slides:public_hugo -- server` for a live-reloading local
+# preview, with the diagrams and reveal.js built and copied in.
 hugo_site(
     name = "public",
     srcs = glob([

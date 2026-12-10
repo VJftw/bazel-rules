@@ -2,8 +2,8 @@
 
 A small Bazel module providing a hermetic `hugo_site` macro, which renders a
 [Hugo](https://gohugo.io/) static site into a directory of static files (the
-`<name>` target) and exposes a directly runnable, pinned `hugo` for local
-preview (the `<name>_hugo` target).
+`<name>` target) and runs the pinned `hugo` against the same site for a
+live-reloading local preview (the `<name>_hugo` target).
 
 ## Quickstart
 
@@ -63,12 +63,19 @@ See [Usage](#usage) below for the full BCR/`git_override`/local dev options.
   --source <copy> --destination <out> --noBuildLock ...` - `base_url`
   (`--baseURL`), `environment` (`--environment`, default `"production"`),
   `minify` (`--minify`), and `extra_args` (any other flag, e.g. `--gc`) are
-  all passed straight through. `<name>_hugo` (`hugo_binary`) is a directly
-  runnable, hermetic `hugo` pinned to the same toolchain - mainly for `bazel
-  run //path:<name>_hugo -- server` (live-reloading local preview, not
+  all passed straight through. `<name>_hugo` (`hugo_preview`) runs the
+  same toolchain's `hugo` against the same site - mainly for `bazel run
+  //path:<name>_hugo -- server` (a live-reloading local preview, not
   something a hermetic *build* action can meaningfully do) and one-off
-  subcommands (`hugo new site`, `hugo mod ...`) this module doesn't
-  otherwise wrap.
+  subcommands (`hugo new content ...`, `hugo mod ...`) this module doesn't
+  otherwise wrap. It builds the site's other rules' outputs first, then
+  stages the site in a temporary directory: the site's own top-level
+  directories and config are symlinked to your workspace, so editing them
+  live-reloads (and `hugo new` writes to your real files), and other rules'
+  outputs - e.g. rendered diagrams - are copied in. A top-level directory
+  that holds any of those outputs is copied as a whole instead, so its
+  source files don't live-reload, and changed outputs need the target run
+  again.
 
 ## Usage
 
@@ -149,7 +156,8 @@ hugo_site(
 
 `bazel build //:public` produces a `public/` directory of the rendered site;
 `bazel run //:public_hugo -- server` runs a live-reloading local preview
-using the same pinned `hugo` version.
+using the same pinned `hugo` version, with any generated files (see below)
+built and copied in.
 
 ## Generated files and directories
 
@@ -302,9 +310,12 @@ in the bazel-rules repo for more.
   Nothing else should load this module's `.bzl` files directly other than
   `defs.bzl` and `extensions.bzl`.
   - `private/hugo_site.bzl` - the `hugo_site` macro: wraps `hugo_build`
-    (`<name>`) and `hugo_binary` (`<name>_hugo`) into a single call.
+    (`<name>`) and `hugo_preview` (`<name>_hugo`) into a single call.
   - `private/hugo_build.bzl` - `hugo_build`'s rule + implementation.
-  - `private/hugo_binary.bzl` - `hugo_binary`'s rule + implementation.
+  - `private/hugo_preview.bzl` - `hugo_preview`'s rule + implementation.
+  - `private/preview_template.nu` - `hugo_preview`'s runner: stages the site
+    (symlinking its source directories, copying other rules' outputs) and
+    runs `hugo` against it.
   - `private/run_hugo.nu` - copies `config` + `srcs` into a local scratch
     directory (dereferencing symlinks) and runs `hugo` against that copy, in
     one action - see Staging and symlinks above.

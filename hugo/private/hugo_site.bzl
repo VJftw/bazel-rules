@@ -1,7 +1,7 @@
 """`hugo_site`. Not part of the public API - `//:defs.bzl` re-exports it."""
 
-load("//:private/hugo_binary.bzl", "hugo_binary")
 load("//:private/hugo_build.bzl", "hugo_build")
+load("//:private/hugo_preview.bzl", "hugo_preview")
 
 def hugo_site(
         name,
@@ -16,11 +16,11 @@ def hugo_site(
     """Renders a Hugo site, and exposes a `<name>_hugo` runnable for local preview.
 
     A thin macro over two underlying rules: `<name>` itself (`hugo_build` -
-    the rendered site, from `bazel build`) and `<name>_hugo` (`hugo_binary` -
-    a directly runnable, hermetic `hugo`, pinned to the same toolchain -
-    `bazel run //path:<name>_hugo -- server` for live-reloading local
-    preview, or any other one-off `hugo` subcommand this module doesn't
-    otherwise wrap).
+    the rendered site, from `bazel build`) and `<name>_hugo` (`hugo_preview`
+    - the toolchain's `hugo`, run against the same site: `bazel run
+    //path:<name>_hugo -- server` for a live-reloading local preview, with
+    other rules' outputs built and copied in, or any other one-off `hugo`
+    subcommand this module doesn't otherwise wrap).
 
     Args:
         name: the rendered site's own target name.
@@ -60,7 +60,9 @@ def hugo_site(
         out = out,
         **kwargs
     )
-    hugo_binary(
+    hugo_preview(
         name = name + "_hugo",
+        config = config,
+        srcs = srcs,
         **kwargs
     )

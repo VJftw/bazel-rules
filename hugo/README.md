@@ -22,7 +22,7 @@ bazel_dep(name = "rules_hugo", version = "0.1.0")
 # Optional - rules_hugo requests a default version (the newest it
 # mirrors) and registers the toolchains itself. See Usage below.
 hugo = use_extension("@rules_hugo//:extensions.bzl", "hugo")
-hugo.version(version = "0.172.0")  # see Checksum mirror below for why no sha256
+hugo.version(version = "0.172.1")  # see Checksum mirror below for why no sha256
 ```
 
 In a `BUILD.bazel` next to your site's `hugo.toml`:
@@ -100,7 +100,7 @@ bazel_dep(name = "rules_hugo", version = "0.1.0")
 # Optional - see below.
 hugo = use_extension("@rules_hugo//:extensions.bzl", "hugo")
 hugo.version(
-    version = "0.172.0",  # see https://github.com/gohugoio/hugo/releases
+    version = "0.172.1",  # see https://github.com/gohugoio/hugo/releases
     sha256 = {...},  # optional, but recommended
 )
 ```
@@ -274,7 +274,7 @@ graph's exec platform - typically just one, not all five.
 
 ## Checksum mirror
 
-`hugo.version(version = "0.172.0")` needs no `sha256` at all - `private/versions.bzl`
+`hugo.version(version = "0.172.1")` needs no `sha256` at all - `private/versions.bzl`
 is a generated `HUGO_VERSIONS` dict (version -> platform -> sha256) covering
 every Hugo release, for the default `"extended"` variant. `extensions.bzl`
 falls back to it for any platform a `.version()` tag doesn't supply a

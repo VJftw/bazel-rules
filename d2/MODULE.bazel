@@ -1,6 +1,6 @@
 module(
     name = "rules_d2",
-    version = "0.2.0",
+    version = "0.3.0",
 )
 
 bazel_dep(name = "bazel_skylib", version = "1.8.2")
@@ -12,7 +12,7 @@ bazel_dep(name = "platforms", version = "1.0.0")
 # private/fmt_test_runner_template.nu. rules_nushell requests its own default
 # Nushell version and registers its toolchains itself, so nothing more is
 # needed here (or from consumers).
-bazel_dep(name = "rules_nushell", version = "0.1.0")
+bazel_dep(name = "rules_nushell", version = "0.2.0")
 
 # rules_nushell lives alongside this module in the bazel-rules monorepo and
 # isn't released yet - only takes effect when this module is the root one

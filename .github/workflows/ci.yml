@@ -11,7 +11,14 @@ jobs:
       fail-fast: false
       matrix:
         module: [terraform, plantuml, d2, k8s, opa, hugo, nushell]
-    runs-on: ubuntu-latest
+        os: [ubuntu-latest, windows-latest]
+    name: test (${{ matrix.module }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        # Git Bash on Windows - only for these steps' own exit-code handling;
+        # the rules themselves don't need a shell.
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 

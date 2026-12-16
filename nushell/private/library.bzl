@@ -35,7 +35,7 @@ nu_library = rule(
     (the same shape as rules_plantuml's `plantuml_library`).
 
     Every library's repository root is added to `nu`'s include path
-    (`--include-path`) at runtime, so a module can be `use`d either relative
+    (`NU_LIB_DIRS`) at runtime, so a module can be `use`d either relative
     to the script using it (`use ../lib/greeting.nu`) or relative to the root
     of the repository it lives in (`use lib/greeting.nu`) - see
     `private/nu_runner_template.py`.

@@ -26,8 +26,9 @@ _PLATFORMS = {
     "linux_arm64": ["@platforms//os:linux", "@platforms//cpu:arm64"],
     "darwin_amd64": ["@platforms//os:macos", "@platforms//cpu:x86_64"],
     "darwin_arm64": ["@platforms//os:macos", "@platforms//cpu:arm64"],
-    # Only amd64: neither project publishes a windows_arm64 build.
+    # windows_arm64: each tool only publishes it for newer releases.
     "windows_amd64": ["@platforms//os:windows", "@platforms//cpu:x86_64"],
+    "windows_arm64": ["@platforms//os:windows", "@platforms//cpu:arm64"],
 }
 
 # Both projects publish a .zip for Windows and a .tar.gz everywhere else -

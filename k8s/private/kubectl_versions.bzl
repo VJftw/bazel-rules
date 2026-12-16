@@ -17,6 +17,7 @@ KUBECTL_VERSIONS = {
         "linux_amd64": "dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8",
         "linux_arm64": "266da77a984d697e61062c7e37ddfee81b95804913ea7e564a9188a04784d871",
         "windows_amd64": "f167b827e2592ab050128d6d73c6d369fad6e6092b89c27ef1c48b923688acee",
+        "windows_arm64": "70169e0334a33371bd9581b30ccbc74fb74c862154c8695a3db13256c1608d17",
     },
     "1.36.8": {
         "darwin_amd64": "3266fe6a3af0e866d93ec3d81fe2d46b75469f673d03054911918f9f2e7623fd",

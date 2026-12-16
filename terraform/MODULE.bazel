@@ -1,6 +1,6 @@
 module(
     name = "rules_terraform",
-    version = "0.1.8",
+    version = "0.2.0",
 )
 
 bazel_dep(name = "platforms", version = "1.0.0")
@@ -11,7 +11,7 @@ bazel_dep(name = "bazel_skylib", version = "1.8.2")
 # toolchain) instead of bash - see private/*.nu. rules_nushell requests its
 # own default Nushell version and registers its toolchains itself, so
 # nothing more is needed here (or from consumers).
-bazel_dep(name = "rules_nushell", version = "0.1.0")
+bazel_dep(name = "rules_nushell", version = "0.2.0")
 
 # rules_nushell lives alongside this module in the bazel-rules monorepo and
 # isn't released yet - only takes effect when this module is the root one

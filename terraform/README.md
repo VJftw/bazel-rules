@@ -669,8 +669,8 @@ build (see `examples/opentofu`) - `cd examples && bazel run
 ## Supported platforms
 
 `linux_amd64`, `linux_arm64`, `darwin_amd64`, `darwin_arm64`, `windows_amd64`
-- see `_PLATFORMS` in `extensions.bzl` (no `windows_arm64`: HashiCorp doesn't
-publish one). Each gets its own `@terraform_platform_<platform>` repository
+, `windows_arm64` - see `_PLATFORMS` in `extensions.bzl` (`windows_arm64`
+only for Terraform releases that publish one). Each gets its own `@terraform_platform_<platform>` repository
 (every requested Terraform version and provider, for that platform only);
 the `@terraform` hub's `toolchain()`s just alias into whichever of these
 Bazel's toolchain resolution actually needs. Since Bazel fetches external
@@ -713,14 +713,12 @@ on Linux and later running it *there*), and isn't exercised beyond a
 cross-compilation analysis smoke test (confirming the `.bat` launcher gets
 generated without error) - it doesn't reflect real usage.
 
-**Caveat**: this hasn't been tested on an actual Windows machine - I don't
-have one available. The mechanism follows Bazel's own documented APIs
-(`ctx.target_platform_has_constraint` for OS detection) and a
-cross-compiled analysis (`--platforms=<a windows platform>`) confirms it
-generates without error, but real end-to-end behavior is unverified. If
-something's off, `nu_launcher` in `@rules_nushell//:nu.bzl` and the runner
-template (`private/terraform_runner_template.nu`) are the places to look
-first.
+Windows is verified by CI: the examples' `bazel test //...` runs on
+`windows-latest`, under Bazel's Windows default of no runfiles tree (the
+`.bat` launcher resolves `nu` and the runner from the runfiles manifest).
+If something's off, `nu_launcher` in `@rules_nushell//:nu.bzl` and the
+runner template (`private/terraform_runner_template.nu`) are the places to
+look first.
 
 ## Layout
 

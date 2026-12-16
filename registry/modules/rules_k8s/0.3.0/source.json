@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/VJftw/bazel-rules/releases/download/k8s-v0.3.0/rules_k8s-k8s-v0.3.0.tar",
+  "integrity": "sha256-myon4pc8MZP9qdLvaYv36xm33DDyipBb6gKV+WCS3js=",
+  "strip_prefix": ""
+}

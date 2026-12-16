@@ -3,8 +3,10 @@
 # Expanded (via `ctx.actions.expand_template`, substituting the `%{...}%`
 # tokens below) by nu_binary.bzl, and run by the target's nu_launcher (see
 # //:nu.bzl). Resolves `src` via runfiles, then runs `nu --no-config-file
-# --include-path <dirs> <src> <args...>` with the same nu, propagating its
-# exit code.
+# <src> <args...>` with the same nu and `NU_LIB_DIRS` set to <dirs>,
+# propagating its exit code. (Not `--include-path`: nu splits that on ":" on
+# every platform, which breaks Windows paths like `C:\...`; the variable is
+# split on the platform's own path-list separator.)
 #
 # The include path holds the root of every repository that `src` or one of
 # its `nu_library` deps lives in, as seen at runtime, so a module can be
@@ -40,12 +42,8 @@ def include-dirs []: nothing -> list<string> {
 
 def --wrapped main [...args] {
     let src = (runfiles rlocation $SRC_RLOCATION)
-    let nu_args = [
-        --no-config-file
-        --include-path (include-dirs | str join (char record_sep))
-        $src
-        ...$args
-    ]
+    let nu_args = [--no-config-file $src ...$args]
+    $env.NU_LIB_DIRS = (include-dirs | str join (char esep))
 
     if $nu.os-info.name == "windows" {
         # A failing external command's exit code propagates as this

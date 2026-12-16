@@ -191,15 +191,23 @@ nu_test(
   `RUNFILES_DIR`/`RUNFILES_MANIFEST_FILE`, and `exec`s `nu` on it. For
   `nu_binary`/`nu_test`, the entry script (`private/nu_runner_template.nu`,
   expanded per target) then works out the include path (see Using modules)
-  and runs `nu --no-config-file --include-path <dirs> <src> <args...>` with
-  the same `nu`, propagating its exit code. No Python, and no shell beyond
+  and runs `nu --no-config-file <src> <args...>` with the same `nu` and
+  `NU_LIB_DIRS=<dirs>`, propagating its exit code. (Not `--include-path`:
+  nu splits that on `:` on every platform, breaking Windows paths like
+  `C:\...`.) No Python, and no shell beyond
   that one `/bin/sh` launcher.
 - **No user config**: `--no-config-file` means a script behaves the same
   regardless of the invoking user's own Nushell `config.nu`/`env.nu`.
 - **Working directory**: as with any `bazel run`/`bazel test`, this is the
   target's runfiles tree, so `data` files are found at their
-  workspace-relative path (e.g. `open app/name.txt`). Under `bazel run`,
-  `$env.BUILD_WORKING_DIRECTORY` is the directory it was invoked from.
+  workspace-relative path (e.g. `open app/name.txt`) - *when there is a
+  runfiles tree*. Bazel on Windows defaults to `--noenable_runfiles` (a
+  manifest file only, no tree), so for portable scripts look `data` files up
+  with `use runfiles.nu` instead: `open (runfiles rlocation
+  _main/app/name.txt)` works either way. The Windows `.bat` launcher itself
+  resolves `nu`, the script and `runfiles.nu` from the manifest when there's
+  no tree. Under `bazel run`, `$env.BUILD_WORKING_DIRECTORY` is the
+  directory it was invoked from.
 
 ## Using modules
 
@@ -210,7 +218,7 @@ A module from a `nu_library` in `deps` can be `use`d either:
   symlinks, so it finds its runfiles siblings; or
 - relative to the root of the repository the module lives in, e.g. `use
   lib/greeting.nu` - the launcher passes the root of every repository that
-  `src` or one of its `nu_library` deps lives in as `--include-path`, so this
+  `src` or one of its `nu_library` deps lives in via `NU_LIB_DIRS`, so this
   works the same from any script, at any depth, and across repositories (a
   `nu_library` from another Bazel module resolves relative to *its* own
   root).
@@ -221,7 +229,7 @@ and with only a runfiles manifest (`--enable_runfiles=false`, the default on
 Windows), in which case the roots are wherever those files really live.
 
 Nushell's own standard library (`use std/assert`, ...) is built into `nu` and
-needs no `deps`. Nushell prepends `--include-path` to its default library
+needs no `deps`. Nushell puts `NU_LIB_DIRS` ahead of its default library
 directories (under the user's own Nushell config directory), so a module
 from `deps` always takes precedence.
 
@@ -280,9 +288,9 @@ build`/`bazel test` invocation only ever downloads the one matching its exec
 platform. Linux uses Nushell's `-musl` builds (fully static, no libc
 dependency) for maximum portability across machines.
 
-Only Linux (amd64) has actually been verified - the other platforms are
-implemented but untested, the same as Windows in several other modules in
-this repo.
+Linux (amd64) and Windows (amd64) are verified by CI (the examples'
+`bazel test //...` runs on `ubuntu-latest` and `windows-latest`); the other
+platforms use the same mechanism but aren't exercised by CI.
 
 ## Checksum mirror
 

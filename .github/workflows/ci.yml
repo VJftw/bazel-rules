@@ -41,3 +41,17 @@ jobs:
           bazel test //... --test_output=errors || rc=$?
           if [ "$rc" -eq 4 ]; then rc=0; fi
           exit "$rc"
+
+      # TEMPORARY debug for the Windows nushell launcher - remove before merge.
+      - name: debug launcher
+        if: failure() && runner.os == 'Windows' && matrix.module == 'nushell'
+        working-directory: nushell/examples
+        run: |
+          bin=$(bazel info bazel-bin)
+          ls "$bin/app/" || true
+          cat "$bin/app/hello_test.bat"
+          grep -i "runfiles.nu\|hello_test.nu\|/nu.exe" "$bin/app/hello_test.bat.runfiles_manifest" "$bin/app/hello_test.runfiles_manifest" "$bin/app/hello_test.runfiles/MANIFEST" || true
+          sed 's/^@echo off/@echo on/' "$bin/app/hello_test.bat" > "$RUNNER_TEMP/dbg.bat"
+          for m in "$bin/app/hello_test.bat.runfiles_manifest" "$bin/app/hello_test.runfiles_manifest"; do [ -f "$m" ] && export RUNFILES_MANIFEST_FILE=$(cygpath -w "$m"); done
+          echo "RUNFILES_MANIFEST_FILE=$RUNFILES_MANIFEST_FILE"
+          cmd //c "$(cygpath -w "$RUNNER_TEMP/dbg.bat")" || true

@@ -41,27 +41,3 @@ jobs:
           bazel test //... --test_output=errors || rc=$?
           if [ "$rc" -eq 4 ]; then rc=0; fi
           exit "$rc"
-
-      # TEMPORARY debug for the Windows nushell launcher - remove before merge.
-      - name: debug launcher
-        if: failure() && runner.os == 'Windows' && matrix.module == 'nushell'
-        working-directory: nushell/examples
-        run: |
-          bin=$(bazel info bazel-bin)
-          ls "$bin/app/" || true
-          cat "$bin/app/hello_test.bat"
-          grep -i "runfiles.nu\|hello_test.nu\|/nu.exe" "$bin/app/hello_test.bat.runfiles_manifest" "$bin/app/hello_test.runfiles_manifest" "$bin/app/hello_test.runfiles/MANIFEST" || true
-          sed 's/^@echo off/@echo on/' "$bin/app/hello_test.bat" > "$RUNNER_TEMP/dbg.bat"
-          for m in "$bin/app/hello_test.bat.runfiles_manifest" "$bin/app/hello_test.runfiles_manifest"; do [ -f "$m" ] && export RUNFILES_MANIFEST_FILE=$(cygpath -w "$m"); done
-          echo "RUNFILES_MANIFEST_FILE=$RUNFILES_MANIFEST_FILE"
-          cmd //c "$(cygpath -w "$RUNNER_TEMP/dbg.bat")" || true
-          NU='C:/users/runneradmin/_bazel_runneradmin/bfnos23o/external/rules_nushell++nushell+nushell_platform_windows_amd64/nu.exe'
-          NU=$(ls -d "$(bazel info output_base)"/external/rules_nushell++nushell+nushell_platform_windows_amd64/nu.exe)
-          LIB="$(cygpath -w "$(bazel info output_base)/external/rules_nushell+/runfiles")"
-          echo "LIB=$LIB"; ls -la "$(bazel info output_base)/external/" | grep nushell || true
-          ls -la "$(bazel info output_base)/external/rules_nushell+/runfiles/" || true
-          NU_LIB_DIRS="$LIB" "$NU" --no-config-file -c 'print $NU_LIB_DIRS; print $env.NU_LIB_DIRS; print ($NU_LIB_DIRS | each { path join runfiles.nu | path exists }); print (version | get version)' || true
-          "$NU" --no-config-file --include-path "$LIB" -c 'print $NU_LIB_DIRS' || true
-          printf 'use runfiles.nu\nprint ok\n' > "$RUNNER_TEMP/t.nu"
-          NU_LIB_DIRS="$LIB" "$NU" --no-config-file "$(cygpath -w "$RUNNER_TEMP/t.nu")" || true
-          cd "$(bazel info output_base)/external/rules_nushell+/runfiles" && "$NU" --no-config-file -c 'use runfiles.nu; print direct-ok' || true

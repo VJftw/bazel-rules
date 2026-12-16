@@ -29,7 +29,7 @@ jobs:
         working-directory: ${{ matrix.module }}
         run: |
           rc=0
-          bazel test //... || rc=$?
+          bazel test //... --test_output=errors || rc=$?
           if [ "$rc" -eq 4 ]; then rc=0; fi
           exit "$rc"
 
@@ -38,6 +38,6 @@ jobs:
         working-directory: ${{ matrix.module }}/examples
         run: |
           rc=0
-          bazel test //... || rc=$?
+          bazel test //... --test_output=errors || rc=$?
           if [ "$rc" -eq 4 ]; then rc=0; fi
           exit "$rc"

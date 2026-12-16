@@ -46,10 +46,10 @@ _PLATFORMS = {
     "linux_arm64": ["@platforms//os:linux", "@platforms//cpu:arm64"],
     "darwin_amd64": ["@platforms//os:macos", "@platforms//cpu:x86_64"],
     "darwin_arm64": ["@platforms//os:macos", "@platforms//cpu:arm64"],
-    # Windows toolchains assume a bash (Git for Windows/MSYS2) is on PATH -
-    # see the README's Windows section. Only amd64: HashiCorp doesn't publish
-    # a windows_arm64 terraform build.
+    # windows_arm64: HashiCorp only publishes it for newer releases - an older
+    # one has no checksum in the mirror, so needs its own `sha256` there.
     "windows_amd64": ["@platforms//os:windows", "@platforms//cpu:x86_64"],
+    "windows_arm64": ["@platforms//os:windows", "@platforms//cpu:arm64"],
 }
 
 # Canonical (repo-mapping-independent) labels for the targets in this module

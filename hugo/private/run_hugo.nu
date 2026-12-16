@@ -31,7 +31,7 @@ def --wrapped main [
             # since a recursive `cp` would keep any symlinks inside it.
             let src = ($pair.0 | path expand --no-symlink)
             mkdir $dest
-            for file in (glob --no-dir --follow-symlinks ($src | path join "**" "*")) {
+            for file in (do { cd $src; glob --no-dir --follow-symlinks "**/*" }) {
                 let target = ($dest | path join ($file | path relative-to $src))
                 mkdir ($target | path dirname)
                 cp --preserve [] $file $target

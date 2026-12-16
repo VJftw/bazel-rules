@@ -30,6 +30,7 @@ const PLATFORMS = {
     linux_amd64: [linux amd64]
     linux_arm64: [linux arm64]
     windows_amd64: [windows amd64]
+    windows_arm64: [windows arm64]
 }
 
 def kubectl-url [version: string, platform: string, suffix: string = ""]: nothing -> string {

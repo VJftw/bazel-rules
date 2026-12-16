@@ -47,7 +47,7 @@ def copy [src: string, dest: string] {
     if ($src | path expand | path type) == "dir" {
         let src = ($src | path expand --no-symlink)
         mkdir $dest
-        for file in (glob --no-dir --follow-symlinks ($src | path join "**" "*")) {
+        for file in (do { cd $src; glob --no-dir --follow-symlinks "**/*" }) {
             let target = ($dest | path join ($file | path relative-to $src))
             mkdir ($target | path dirname)
             cp --preserve [] $file $target

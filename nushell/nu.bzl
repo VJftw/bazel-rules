@@ -152,7 +152,9 @@ if errorlevel 1 exit /b 1\r
 for %%f in ("%lib%") do set "lib_dir=%%~dpf"\r
 set "lib_dir=%lib_dir:~0,-1%"\r
 \r
-"%nu%" --no-config-file --include-path "%lib_dir%" "%script%" %*\r
+rem Not --include-path: nu splits that on ":" too, breaking "C:\\...".\r
+set "NU_LIB_DIRS=%lib_dir%"\r
+"%nu%" --no-config-file "%script%" %*\r
 exit /b %ERRORLEVEL%\r
 \r
 rem Sets the variable named %2 to where runfile %1 (its rlocation path) is.\r

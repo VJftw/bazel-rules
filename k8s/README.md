@@ -404,8 +404,9 @@ than inheriting kustomize's own stricter default - see `load_restrictor` on
 ## Supported platforms
 
 `linux_amd64`, `linux_arm64`, `darwin_amd64`, `darwin_arm64`, `windows_amd64`
-- see `_PLATFORMS` in `extensions.bzl` (no `windows_arm64`: none of the three
-projects publishes one). Each gets its own `@k8s_platform_<platform>`
+, `windows_arm64` - see `_PLATFORMS` in `extensions.bzl` (`windows_arm64`
+only for releases that publish one - an older version has no checksum in the
+mirror for it, so would need its own `sha256`). Each gets its own `@k8s_platform_<platform>`
 repository (the requested kustomize/helm archives and kubectl binary, for
 that platform only); the `@k8s` hub's `toolchain()`s just alias into
 whichever of these Bazel's toolchain resolution actually needs. Since Bazel
@@ -469,13 +470,10 @@ hermetic `nu` for copying files - see Composing helm and kustomize above),
 (`private/capture_stdout.nu`, see How it works above) rather than a shell
 redirection, and `kubectl_binary` is just a
 symlink to the resolved binary (`ctx.actions.symlink`, no action script at
-all). All run the same way on every platform. Unverified on an actual
-Windows machine, the same caveat `rules_terraform`'s own README raises for
-its Windows support - the fetched kustomize/helm archives are `.zip`s there
-and the kubectl binary is a plain `.exe` (see Supported platforms above),
-and the toolchain/action mechanism itself follows the same Bazel APIs
-`rules_terraform` already relies on, but real end-to-end behavior is
-unverified.
+all). All run the same way on every platform - the fetched kustomize/helm
+archives are `.zip`s on Windows and the kubectl binary is a plain `.exe`
+(see Supported platforms above). Windows is verified by CI (the examples'
+`bazel test //...` runs on `windows-latest`).
 
 ## Layout
 

@@ -183,7 +183,8 @@ Each gets its own `@d2_platform_<platform>` repository (that platform's
 release archive, extracted); the `@d2` hub's `toolchain()`s just alias into
 whichever of these Bazel's toolchain resolution actually needs, so a given
 build only ever downloads the one matching its exec platform. Windows
-support is implemented but unverified.
+is verified by CI (the examples' `bazel test //...` runs on
+`windows-latest`).
 
 ## Checksum mirror
 

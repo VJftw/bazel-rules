@@ -198,8 +198,14 @@ nu_test(
   regardless of the invoking user's own Nushell `config.nu`/`env.nu`.
 - **Working directory**: as with any `bazel run`/`bazel test`, this is the
   target's runfiles tree, so `data` files are found at their
-  workspace-relative path (e.g. `open app/name.txt`). Under `bazel run`,
-  `$env.BUILD_WORKING_DIRECTORY` is the directory it was invoked from.
+  workspace-relative path (e.g. `open app/name.txt`) - *when there is a
+  runfiles tree*. Bazel on Windows defaults to `--noenable_runfiles` (a
+  manifest file only, no tree), so for portable scripts look `data` files up
+  with `use runfiles.nu` instead: `open (runfiles rlocation
+  _main/app/name.txt)` works either way. The Windows `.bat` launcher itself
+  resolves `nu`, the script and `runfiles.nu` from the manifest when there's
+  no tree. Under `bazel run`, `$env.BUILD_WORKING_DIRECTORY` is the
+  directory it was invoked from.
 
 ## Using modules
 
@@ -280,9 +286,9 @@ build`/`bazel test` invocation only ever downloads the one matching its exec
 platform. Linux uses Nushell's `-musl` builds (fully static, no libc
 dependency) for maximum portability across machines.
 
-Only Linux (amd64) has actually been verified - the other platforms are
-implemented but untested, the same as Windows in several other modules in
-this repo.
+Linux (amd64) and Windows (amd64) are verified by CI (the examples'
+`bazel test //...` runs on `ubuntu-latest` and `windows-latest`); the other
+platforms use the same mechanism but aren't exercised by CI.
 
 ## Checksum mirror
 

@@ -20,10 +20,21 @@ export def rlocation [path: string] {
 
     let manifest = ($env.RUNFILES_MANIFEST_FILE? | default "")
     if $manifest != "" {
-        let prefix = $"($path) "
-        let hit = (open --raw $manifest | lines | where {|line| $line starts-with $prefix } | first 1)
-        if ($hit | is-not-empty) {
-            return ($hit.0 | str substring ($prefix | str length)..)
+        let entries = (open --raw $manifest | lines | where {|line| $line != "" } | each {|line|
+            let key = ($line | split row " " | first)
+            {key: $key, value: ($line | str substring (($key | str length) + 1)..)}
+        })
+        # An exact entry, or else the closest parent directory's - a
+        # directory output (e.g. a TreeArtifact) is listed as one entry, not
+        # one per file inside it.
+        let parts = ($path | split row "/")
+        for n in (($parts | length)..1) {
+            let key = ($parts | first $n | str join "/")
+            let hit = ($entries | where key == $key | first 1)
+            if ($hit | is-not-empty) {
+                let rest = ($parts | skip $n)
+                return (if ($rest | is-empty) { $hit.0.value } else { [$hit.0.value ...$rest] | path join })
+            }
         }
     }
 

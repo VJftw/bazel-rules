@@ -1,7 +1,7 @@
 # Checks the rendered deck has its four slides, with every diagram and
 # reveal.js. The site's files are found via runfiles.nu - which works whether
 # or not there's a runfiles tree (Bazel on Windows only makes a manifest by
-# default, listing each file in the site's directory).
+# default, with one entry for the whole site directory).
 use std/assert
 use runfiles.nu
 

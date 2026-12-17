@@ -10,6 +10,21 @@ explicit `sha256` on the tag always overrides this.
 """
 
 HUGO_VERSIONS = {
+    "0.172.3": {
+        "windows_amd64": "93acad50b61426b30fbf09c39033a17f263696076d5c3103ab573473dd123b20",
+        "linux_arm64": "a8b0618de7db91fddc5f865ad85a45e50722452a09b988a6b74c569ac6b5b931",
+        "linux_amd64": "b05a8b1bb32e36b4e87e83b9f3ea26ccb1376c52385b9e9b919ddcf4832ad57f",
+    },
+    "0.172.2": {
+        "linux_arm64": "78f45e72941b75b9ebf301bd397758ff66a9f63c95b42ff2feb7113c0838bc66",
+        "linux_amd64": "8f27e562529248dad36756f6f21a9b9564bf0bfa0e6e1c7157c35c8469e32980",
+        "windows_amd64": "c1fe46a50ec1bf51b9ec65b5e87d3ee7791462ff32a49b3e0ff791589437adbb",
+    },
+    "0.172.1": {
+        "linux_amd64": "13d36715c8ec7a9996fa7a7e37cc16e21d7199f044aabb4a8a3cc139d860f37f",
+        "windows_amd64": "1e2bb51f560fe3ad1a59ca562623955fb0d1cde24da0840f3a350f465bc4642e",
+        "linux_arm64": "ac7b3ee7428ac10ad8361d1b4799885808c407e0090fb315fd01023bfe20ad29",
+    },
     "0.172.0": {
         "windows_amd64": "60f32e9d837b3c606e52900f86ecdecae074f7c8e4a391eccd3b700b8f630155",
         "linux_amd64": "6c945801f805c730c37dfc6ab98a06f98bd75f105bb5f9d8ce8ad4c1b7f15034",

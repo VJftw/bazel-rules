@@ -27,7 +27,7 @@ bazel_dep(name = "rules_k8s", version = "0.1.0")
 k8s = use_extension("@rules_k8s//:extensions.bzl", "k8s")
 k8s.kustomize(version = "5.8.3")  # see Checksum mirror below for why no sha256
 k8s.helm(version = "3.22.2")
-k8s.kubectl(version = "1.37.4")
+k8s.kubectl(version = "1.38.0")
 ```
 
 In a `BUILD.bazel` next to a kustomization:
@@ -125,7 +125,7 @@ k8s.helm(
     sha256 = {...},  # optional, but recommended
 )
 k8s.kubectl(
-    version = "1.37.4",  # see https://dl.k8s.io/release/stable.txt for the latest
+    version = "1.38.0",  # see https://dl.k8s.io/release/stable.txt for the latest
     sha256 = {...},  # optional, but recommended
 )
 ```
@@ -345,7 +345,7 @@ target can itself be a `deps` entry of another one.
 
 ## Running kubectl
 
-Declaring `k8s.kubectl(version = "1.37.4", ...)` in `MODULE.bazel` is
+Declaring `k8s.kubectl(version = "1.38.0", ...)` in `MODULE.bazel` is
 enough on its own - it generates a ready-to-use `@k8s//:kubectl` target, so:
 
 ```console

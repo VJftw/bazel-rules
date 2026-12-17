@@ -9,6 +9,13 @@ an explicit `sha256` on the tag always overrides this.
 """
 
 OPA_VERSIONS = {
+    "1.23.3": {
+        "linux_amd64": "eb9f15fa31dcef64b0becae753dbd3e27ec6fe7641748614d4ea7903af50bd1c",
+        "linux_arm64": "74ebcc877967025eefbf609436ae620470ddb6a504547d577b717c5610fc85c5",
+        "darwin_amd64": "dd9596c39197c7aed6d828c96e44dab7014897f0dc50de1cb2f9c62a7fb8198d",
+        "darwin_arm64": "25bb390076004088c21f5f8ecf99ff75f3d7510a208217301d8d009bc7d384f1",
+        "windows_amd64": "1e437b6baad831479e3a87a269095cfd2886c1e0c2fe50b017137e25beee650e",
+    },
     "1.23.2": {
         "linux_amd64": "287fd4055e516c612d6beaf04d29413cdea2c3bcbac57d8e0b385f83ec025c5b",
         "linux_arm64": "180f52928b6463ea98c00888bcc2b099cfe2a0bbe1ba167d30c3fe9a1ea050cb",

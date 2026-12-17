@@ -11,6 +11,14 @@ fails verification is skipped entirely, never falls back to unverified.
 """
 
 KUBECTL_VERSIONS = {
+    "1.38.0": {
+        "darwin_amd64": "6794699814a5bb1f461b8ce06b6c4edde128273810d683032be8a2a752496f68",
+        "darwin_arm64": "6a684d35df8804a63611144380b918cbcc0874a316f0c41917fbb1c167b2b978",
+        "linux_amd64": "1926169e7cc6b4db41157ea544fb523ef2bf610602d2685839e5628fea9c6cdd",
+        "linux_arm64": "221b7e17e75568a6b65f8c73e8c2db5392784c0083328b83e9c80e603817eee0",
+        "windows_amd64": "c3e0e4e867cb37aa0e84cb40d7a371701381d9d456798d5fa723dc3b440fbd63",
+        "windows_arm64": "506ecf235394f623acaa617ca7fdde68c1b51ae6030fcbd61b149ec1ea57524f",
+    },
     "1.37.4": {
         "darwin_amd64": "c05ca5243893c412800aae8f5fbec76408775bc4df5bff20c0d174cc8a51f410",
         "darwin_arm64": "8d1fa50cc2f7d4bce004a0fd91c3e4d25cb4f8af4ba72c0ca2f6087c594b4e70",

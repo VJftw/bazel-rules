@@ -15,5 +15,5 @@ def main [expected_name: string] {
     assert equal (open (runfiles rlocation _main/app/name.txt) | str trim) $expected_name
 
     # The pinned toolchain version, not whatever `nu` might be on PATH.
-    assert equal (version | get version) "0.117.0"
+    assert equal (version | get version) "0.118.0"
 }

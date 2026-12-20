@@ -22,7 +22,7 @@ bazel_dep(name = "rules_d2", version = "0.1.0")
 # Optional - rules_d2 requests a default version (the newest it
 # mirrors) and registers the toolchains itself. See Usage below.
 d2 = use_extension("@rules_d2//:extensions.bzl", "d2")
-d2.version(version = "0.11.0")  # see Checksum mirror below for why no sha256
+d2.version(version = "0.12.0")  # see Checksum mirror below for why no sha256
 ```
 
 In a `BUILD.bazel` next to your `.d2` files:
@@ -107,7 +107,7 @@ bazel_dep(name = "rules_d2", version = "0.1.0")
 # Optional - see below.
 d2 = use_extension("@rules_d2//:extensions.bzl", "d2")
 d2.version(
-    version = "0.11.0",  # see https://github.com/d2lang/d2/releases
+    version = "0.12.0",  # see https://github.com/d2lang/d2/releases
     sha256 = {...},  # optional for any version in the checksum mirror
 )
 ```
@@ -188,7 +188,7 @@ is verified by CI (the examples' `bazel test //...` runs on
 
 ## Checksum mirror
 
-`d2.version(version = "0.11.0")` needs no `sha256` at all -
+`d2.version(version = "0.12.0")` needs no `sha256` at all -
 `private/versions.bzl` is a generated `D2_VERSIONS` dict (version ->
 platform -> sha256) covering every D2 release from 0.8.2 (the first to
 publish a `SHA256SUMS` file), and `extensions.bzl` falls back to it for any

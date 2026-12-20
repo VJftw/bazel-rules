@@ -9,6 +9,14 @@ given platform - an explicit `sha256` on the tag always overrides this.
 """
 
 NUSHELL_VERSIONS = {
+    "0.118.0": {
+        "linux_amd64": "e092c5e6ce99401850b12cc7e8e7ff642c5f976db13130e2a2add7e4f2b87b56",
+        "linux_arm64": "0d3c1a8db25e21b922c48a6b7837b9ed09e4e12fe1b215942f8145605de1e6ec",
+        "darwin_amd64": "452089261daf2f75bdba437c99c90d335ef93030ba3805decc0ebf7109964a05",
+        "darwin_arm64": "c5068c9eb4f4d78504ac8acf5899655964db42ee6aa443256970bf02e89a046c",
+        "windows_amd64": "6ba22579b3c2c9a4a7754b195f83469b2dc2106642f5cc9d880d26300a8978b0",
+        "windows_arm64": "e4ff8333acfd6341b58c3e3163f59af75a9b30a4d189dd5cf97a3ccafd90329e",
+    },
     "0.117.0": {
         "linux_amd64": "2b808786d44af41170a29f8b9a15b5113bb6ea5dda9221098eca932f8a149924",
         "linux_arm64": "19966b94ae19f52e2cf0402cb99844ddfa06e2361cf6c77b1b2e29abd17e9188",

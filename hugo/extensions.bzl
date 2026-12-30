@@ -75,8 +75,18 @@ def _platform_repo_name(platform):
     """The apparent name of the per-platform repo that downloads `platform`'s archive."""
     return "hugo_platform_{}".format(platform)
 
+def _infix(version, variant):
+    # Hugo 0.170.0 removed the extended builds: the standard archives are the
+    # only ones published for every platform (some platforms have
+    # `hugo_extended_*` copies of them, but macOS doesn't), so from then on both
+    # extended variants mean those.
+    parts = version.split(".")
+    if int(parts[0]) > 0 or int(parts[1]) >= 170:
+        variant = variant.replace("extended_", "").replace("extended", "hugo")
+    return _VARIANT_INFIXES[variant]
+
 def _asset_name(version, variant, platform):
-    infix = _VARIANT_INFIXES[variant]
+    infix = _infix(version, variant)
     return "hugo{infix}_{version}_{os_arch}.{ext}".format(
         infix = infix,
         version = version,
@@ -208,11 +218,12 @@ def _hugo_ext_impl(module_ctx):
     # An explicit sha256 always wins, per platform. Otherwise, fall back to
     # the generated mirror in private/versions.bzl (see
     # the bazel-rules repo's .github/scripts/mirrors/hugo.nu) - but only for the default (GitHub
-    # release) URL and the default "extended" variant: the mirror only
-    # covers that one variant's official checksums, so it'd be meaningless
+    # release) URL and the default "extended" variant's archives (which from
+    # 0.170.0 are the standard ones, so "hugo" too): the mirror only
+    # covers those official checksums, so it'd be meaningless
     # (and wrong) for a `url_template` override or a different `variant`.
     sha256 = dict(tag.sha256)
-    if not tag.url_template and tag.variant == "extended":
+    if not tag.url_template and _infix(tag.version, tag.variant) == _infix(tag.version, "extended"):
         for platform, digest in HUGO_VERSIONS.get(tag.version, {}).items():
             if platform not in sha256:
                 sha256[platform] = digest
@@ -245,7 +256,7 @@ _version_tag = tag_class(
         "variant": attr.string(
             default = "extended",
             values = ["hugo", "extended", "extended_withdeploy", "withdeploy"],
-            doc = "Which release build to fetch - 'extended' (the default) adds Sass/SCSS support most themes expect; 'hugo' is the plain build; 'extended_withdeploy'/'withdeploy' additionally bundle `hugo deploy` cloud-publishing support. The generated checksum mirror (see private/versions.bzl) only covers 'extended' - any other variant always needs an explicit `sha256`.",
+            doc = "Which release build to fetch - 'extended' (the default) adds Sass/SCSS support most themes expect; 'hugo' is the plain build; 'extended_withdeploy'/'withdeploy' additionally bundle `hugo deploy` cloud-publishing support. Hugo 0.170.0 removed the extended builds, so from then on 'extended' fetches the standard build and 'extended_withdeploy' the withdeploy one. The generated checksum mirror (see private/versions.bzl) only covers 'extended' (and, from 0.170.0, 'hugo', the same archives) - any other variant always needs an explicit `sha256`.",
         ),
         "sha256": attr.string_dict(
             doc = "Map of platform (e.g. 'linux_amd64', 'darwin_universal') to the release archive's sha256, for supply-chain integrity. Optional for the 'extended' variant of any version already in private/versions.bzl (see the bazel-rules repo's .github/scripts/mirrors/hugo.nu) as long as `url_template` isn't set - otherwise required.",

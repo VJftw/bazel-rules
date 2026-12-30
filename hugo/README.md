@@ -214,6 +214,12 @@ Markdown (each `---` starts a new slide), with
   `variant` attr picks one (`"extended"`, the default, adds Sass/SCSS support
   most themes expect; `"hugo"` is the plain build; `"extended_withdeploy"`/
   `"withdeploy"` additionally bundle `hugo deploy` cloud-publishing support).
+  Hugo 0.170.0 removed the extended builds (there's one binary, without
+  LibSass - Sass needs [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass)),
+  so from that version `"extended"` fetches the standard archive and
+  `"extended_withdeploy"` the `"withdeploy"` one. Upstream still publishes
+  `hugo_extended_*` copies of some Linux and Windows archives, but none for
+  macOS.
 - **Darwin is one universal binary**: unlike every other module in this repo
   (which splits Darwin into `darwin_amd64`/`darwin_arm64`), Hugo ships a
   single fat binary covering both architectures, so there's just one
@@ -262,7 +268,7 @@ relative-path math for it.
 
 `linux_amd64`, `linux_arm64`, `darwin_universal`, `windows_amd64`,
 `windows_arm64` - see `_PLATFORMS` in `extensions.bzl`. Not every release
-variant publishes every platform (verified empirically: the default
+variant publishes every platform (before 0.170.0 the default
 `"extended"` variant has no `windows_arm64` build) - a platform missing for
 the requested variant simply never gets a `toolchain()` registered for it.
 Each platform gets its own `@hugo_platform_<platform>` repository (the
@@ -276,7 +282,8 @@ graph's exec platform - typically just one, not all five.
 
 `hugo.version(version = "0.173.2")` needs no `sha256` at all - `private/versions.bzl`
 is a generated `HUGO_VERSIONS` dict (version -> platform -> sha256) covering
-every Hugo release, for the default `"extended"` variant. `extensions.bzl`
+every Hugo release, for the default `"extended"` variant (from 0.170.0, the
+standard archives, so `"hugo"` too). `extensions.bzl`
 falls back to it for any platform a `.version()` tag doesn't supply a
 checksum for itself, as long as `variant == "extended"` and no
 `url_template` override is set (the mirror only covers that one variant's

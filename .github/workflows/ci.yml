@@ -12,6 +12,10 @@ jobs:
       matrix:
         module: [terraform, plantuml, d2, k8s, opa, hugo, nushell]
         os: [ubuntu-latest, windows-latest]
+        # Hugo's macOS release is a .pkg, unpacked by this module's own code.
+        include:
+          - module: hugo
+            os: macos-15-intel
     name: test (${{ matrix.module }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     defaults:

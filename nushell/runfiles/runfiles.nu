@@ -28,7 +28,8 @@ export def rlocation [path: string] {
         # directory output (e.g. a TreeArtifact) is listed as one entry, not
         # one per file inside it.
         let parts = ($path | split row "/")
-        for n in (($parts | length)..1) {
+        for dropped in 0..<($parts | length) {
+            let n = (($parts | length) - $dropped)
             let key = ($parts | first $n | str join "/")
             let hit = ($entries | where key == $key | first 1)
             if ($hit | is-not-empty) {

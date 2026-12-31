@@ -15,7 +15,7 @@ jobs:
         # Hugo's macOS release is a .pkg, unpacked by this module's own code.
         include:
           - module: hugo
-            os: macos-latest
+            os: macos-15-intel
     name: test (${{ matrix.module }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     defaults:

@@ -9,6 +9,14 @@ explicit `sha256` on the tag always overrides this.
 """
 
 D2_VERSIONS = {
+    "0.12.2": {
+        "linux_amd64": "27655339b1e04f793376067a4da81e72fc8b1ac3a215831b1cfb2c0916eff45f",
+        "linux_arm64": "71432777d55db3cfedb28040cb3948ac83d84e15614e02a2579caa89568b814b",
+        "darwin_amd64": "9c3ccc99fc4160dcd3cf9e8b983adf048e14a273b3c0636fd34e987aec80e154",
+        "darwin_arm64": "91b40b0e5316b5cad99283795a2c5f8a05de6efaecc177cec244f89f62319591",
+        "windows_amd64": "9d7111db5d8f8775a38d8d352867704fff616865f2c953fe552bf5b1b6abafe2",
+        "windows_arm64": "6ee1219eb4bdb79a656e4bb7da582fab574b01f35743cc87f2699e8819c9c6d8",
+    },
     "0.12.1": {
         "linux_amd64": "a8f0d81ba6f9899ea077abdb50e8dde210de012c0f9234ae1d1aee15e6165bfe",
         "linux_arm64": "015aaff15a5ca8ef44d16434584a4bff654d0919b9785770fbcd124fa27fcf83",

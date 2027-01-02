@@ -6,6 +6,7 @@ load(
     "COMMON_ATTRS",
     "NU_TOOLCHAIN_TYPE",
     "PROVIDER_TOOLCHAIN_TYPE",
+    "RESET_VERSION_TRANSITION",
     "TOOLCHAIN_TYPE",
     "TerraformModuleInfo",
     "VERSION_TRANSITION",
@@ -258,6 +259,7 @@ terraform_root = rule(
             doc = "Static environment variables set on this target's `bazel run`/`bazel test` (terraform_root_test) invocation, whichever script it hands off to (see above). Takes precedence over whatever's already in the invoking shell's environment (so it's for fixed config this target needs, e.g. `TF_LOG`, `AWS_PROFILE` - not a default callers should be able to override per-invocation via their own shell env). Only affects the runtime `bazel run` wrapper, not the build-time `init && validate` action. A name also used in `env_labels`, or one of the runner's own reserved names (`TF_BIN`, `TF_MODULE_DIR`, `TF_CLI_CONFIG_FILE`, `TF_LABEL`, `TF_ROOT_NAME`, `TF_ROOT_PACKAGE`, `TF_VERSION`), is a build error.",
         ),
         env_labels = attr.string_keyed_label_dict(
+            cfg = RESET_VERSION_TRANSITION,
             allow_files = True,
             doc = "Like `env`, but each value is a label instead of a literal string - e.g. `{\"TOOL\": \"//tools:mytool\"}` makes `$TOOL` the absolute runtime path to `//tools:mytool`'s built output, for a `terraform.default_script`-declared workflow to use. The label must resolve to exactly one file (`DefaultInfo.files`); anything with more than one (e.g. a multi-output `filegroup`) is a build error, since there'd be no single path for the variable to mean. Automatically added to this target's runfiles - no separate `data` wiring needed. Same reserved-name and `env`-overlap restrictions as `env`.",
         ),

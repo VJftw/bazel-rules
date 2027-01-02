@@ -215,7 +215,9 @@ same build/invocation, with no other changes required.
   invocation - no need to pass `--//build/rules/terraform:version` on the
   command line or run separate builds. Each `terraform_module` pins its own
   `version` too, independent of any `terraform_root` depending on it - see
-  Rules above.
+  Rules above. The version stays out of what a target uses (`srcs`,
+  `env_labels`, `local_providers`), so e.g. a binary in `srcs` is built once,
+  as the rest of the build builds it, whatever Terraform version deploys it.
 - **Hermetic providers**: provider plugins requested via `terraform.provider`
   tags are fetched once, unpacked into a Terraform
   [filesystem mirror](https://developer.hashicorp.com/terraform/cli/config/config-file#explicit-installation-method-configuration)

@@ -259,8 +259,24 @@ VERSION_TRANSITION = transition(
     outputs = [_VERSION_FLAG],
 )
 
+def _reset_version_transition_impl(_settings, _attr):
+    return {_VERSION_FLAG: ""}
+
+# Undoes VERSION_TRANSITION for what a target uses but doesn't run Terraform
+# to build (`srcs`, `env_labels`, `local_providers`), which would otherwise
+# inherit its `version`: Bazel would build e.g. a binary in `srcs` again for
+# every Terraform version, apart from how the rest of the build builds it.
+# "" is the setting's default (see //:version), so this leaves them in the
+# configuration they'd have had without a terraform_module above them.
+RESET_VERSION_TRANSITION = transition(
+    implementation = _reset_version_transition_impl,
+    inputs = [],
+    outputs = [_VERSION_FLAG],
+)
+
 COMMON_ATTRS = {
     "srcs": attr.label_list(
+        cfg = RESET_VERSION_TRANSITION,
         allow_files = True,
         mandatory = True,
         doc = "This module's own files. srcs[0] must be a file directly inside the module's directory (e.g. its main.tf).",
@@ -277,6 +293,7 @@ COMMON_ATTRS = {
         doc = "Third-party (registry/git) modules referenced by this module's own `.tf` files, keyed by the local module call name - e.g. `{\"vpc\": \"@terraform//:module_vpc\"}` for a `module \"vpc\" { source = ... }` block. Values are `terraform_registry_module` targets from the `terraform` module extension's `.module()` tag. Only covers module calls written directly in this target's own `srcs` - a third-party module referenced from within a `deps` module needs its own `registry_modules` wiring on that target instead (it'll be picked up automatically via `deps`/`dep_sources`). A third-party module that itself depends on further third-party modules the extension can't discover on its own is covered by that module's own `terraform.module` `nested` tag attribute, not by this attribute.",
     ),
     "local_providers": attr.label_list(
+        cfg = RESET_VERSION_TRANSITION,
         providers = [TerraformLocalProviderInfo],
         doc = "In-repo-built Terraform provider plugins (`terraform_local_provider` targets - see local_provider.bzl) to add to the offline provider mirror this target's `init`/`validate`/`plan`/etc use, alongside whatever the `terraform` module extension's `.provider()` tags fetched. Lets a `required_providers` entry resolve to a provider built as part of this same build (e.g. a `go_binary`) instead of a published release.",
     ),
